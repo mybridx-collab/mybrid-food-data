@@ -1,0 +1,36 @@
+# The weekly update, for a public repository of its own (for example mybrid-food-data): not installed anywhere, and nothing here runs in this one.
+# Public because GitHub runs it free there, and because the licence of Open Food Facts asks for the checked packs to be offered to everyone.
+# It holds only these scripts and two reports: no app code, no keys (the hosting token is a secret GitHub keeps), nothing about customers.
+name: Update food packs
+on:
+  schedule: [{ cron: '17 3 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: update
+jobs:
+  update:
+    # nothing runs until hosting is chosen and FOOD_BASE is set
+    if: ${{ vars.FOOD_BASE != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { BASE: '${{ vars.FOOD_BASE }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # last week's packs, for the check on what changed. The first run has none
+      - run: |
+          mkdir -p packs && curl -fsS "$BASE/manifest.json" -o last.json || exit 0
+          for f in usual.json $(node -p 'Object.values(JSON.parse(require("fs").readFileSync("last.json")).packs).map(p=>p.file).join(" ")'); do curl -fsS --retry 3 "$BASE/$f" -o "packs/$f"; done
+      # read as it downloads, so the file never has to fit on the disk
+      - run: |
+          set -o pipefail
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node update.js - --gz --shards --out packs
+      # a pack that fails its check stops the run here: the last good packs stay in place and GitHub emails the owner
+      - run: cp _headers packs/ && npx --yes wrangler@4 deploy
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
+      # only the two small reports are kept here: packs of this size, every week, would swell the repository
+      - run: |
+          mkdir -p reports && cp packs/manifest.json packs/coverage.json reports/
+          git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
+          git add reports && (git diff --cached --quiet || git commit -m "Food packs $(date -u +%F)") && git push

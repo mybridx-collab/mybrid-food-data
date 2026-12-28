@@ -1,0 +1,40 @@
+# Run by hand, once: measures what the real file holds and keeps the answers on a branch called "measured", replaced each time so nothing piles up.
+# Needs no key, no hosting and no account beyond GitHub, which runs it free in a public repository.
+name: Measure coverage
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: measure
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: { NODE_OPTIONS: '--max-old-space-size=11000' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # one download read by both, as the source asks: the whole file, never product by product
+      - shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p measured/packs && mkfifo pipe
+          node bench/basket.js pipe --gz --n 40 --out measured/basket.json > measured/basket.txt & B=$!
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | tee pipe | node update.js - --gz --shards --size 20000 --out measured/packs | tee measured/packs.txt
+          wait $B
+      # a couple of hundred label photographs, small enough to read and no larger
+      - run: |
+          sudo apt-get install -yqq imagemagick > /dev/null && node bench/labels.js measured/basket.json measured/labels
+          mogrify -auto-orient -strip -resize '900x900>' -quality 72 measured/labels/*.jpg
+      # what is on real shelves, from Open Prices, against the whole look-up. The look-up itself is too large to keep here
+      - run: |
+          pip install -q pyarrow && curl -fsSL --retry 3 https://huggingface.co/datasets/openfoodfacts/open-prices/resolve/main/prices.parquet -o prices.parquet && python3 bench/shelf.py prices.parquet measured/packs/codes measured/shelf.json > measured/shelf.txt || echo "Open Prices not read"
+          rm -rf measured/packs/codes
+      # the UK government's own food table (Open Government Licence v3.0), as published
+      - run: |
+          url=$(curl -fsSL https://www.gov.uk/api/content/government/publications/composition-of-foods-integrated-dataset-cofid | grep -oE 'https://assets.publishing.service.gov.uk/[^"\\]*2021[^"\\]*\.xlsx' | head -1)
+          [ -n "$url" ] && curl -fsSL "$url" -o measured/cofid-2021.xlsx || echo "CoFID not found"
+      - run: |
+          cp README.md measured/ && cd measured && git init -q -b measured
+          git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
+          git add -A && git commit -qm "Measured $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" measured

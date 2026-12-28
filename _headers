@@ -1,0 +1,4 @@
+/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+  X-Data-Licence: ODbL 1.0, contains information from Open Food Facts

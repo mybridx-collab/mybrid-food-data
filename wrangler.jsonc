@@ -1,0 +1,6 @@
+{
+  // Static files only: no code runs, so requests are free and unlimited on Cloudflare's free plan
+  "name": "mybrid-food",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./packs" }
+}
