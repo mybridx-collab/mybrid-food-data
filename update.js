@@ -14,26 +14,28 @@ async function read(input, o) {
   /* every product with a barcode and figures that hold, whatever its country, in small files (shard.js): any scan is one
      small download from Mybrid's own storage, and Open Food Facts' servers are asked only about what is not there yet */
   /* what each kind of food usually holds is learned on every run and used on the next, so the file is read once. At most 400 of a kind are kept, taken evenly */
+  /* a few of each refusal, with what the source said, so a rule that is wrong shows itself */
+  var why = {};
   var kinds = new Map(), seen = new Map(), oddN = 0;
   var shard = o.shards ? new Map() : null, all = 0, allOk = 0;
   for await (var line of rl.createInterface({ input: input, crlfDelay: Infinity })) {
     if (!line) continue; lines++;
     /* most of the file is other countries: skipped before the costly parse */
     if (!shard && !tags.some(function (t) { return line.indexOf('"' + t + '"') >= 0; })) continue;
-    var x; try { x = S.offRow(JSON.parse(line)); } catch (e) { broken++; continue; }
-    var r = x.rec, c = L.check(r, x.extra), bad = c.bad.slice(); if (!r.gtin) bad.push('no-barcode'); all++;
+    var x; try { var raw = JSON.parse(line); x = S.offRow(raw); x.src = raw; } catch (e) { broken++; continue; }
+    var J = x.src, r = x.rec, c = L.check(r, x.extra), bad = c.bad.slice(); if (!r.gtin) bad.push('no-barcode'); all++;
     if (!bad.length) {
       x.cats.forEach(function (c) { var l = kinds.get(c), n = (seen.get(c) || 0) + 1; seen.set(c, n); if (!l) kinds.set(c, l = []); if (l.length < 400) l.push(r.per100); else { var at = (n * 2654435761 >>> 0) % n; if (at < 400) l[at] = r.per100; } });
       if (o.know && U.odd(r.per100, x.cats, o.know).length) { r.note = (r.note ? r.note + ' ' : '') + 'unusual'; oddN++; }
       allOk++; if (shard) { var sk = H.name(r.gtin), sl = shard.get(sk); if (!sl) shard.set(sk, sl = new Map()); var was = sl.get(r.gtin); if (!was || was[1] < r.updated) sl.set(r.gtin, [JSON.stringify(B.pack([r])[0].slice(1)), r.updated]); } }
     r.markets.filter(function (m, i, l) { return want[m] && l.indexOf(m) === i; }).forEach(function (m) {
-      var s = st[m]; s.products++; s.scans += r.pop; if (bad.length) { s.refused[bad[0]] = (s.refused[bad[0]] || 0) + 1; return; }
+      var s = st[m]; s.products++; s.scans += r.pop; if (bad.length) { var nb = s.refused[bad[0]] = (s.refused[bad[0]] || 0) + 1, wk = m + ' ' + bad[0]; if (nb % 97 === 1 && (why[wk] = why[wk] || []).length < 12) why[wk].push({ code: J.code, name: r.name, brand: r.brand, per100: r.per100, extra: x.extra, said: J.nutrition && J.nutrition.aggregated_set || null }); return; }
       s.usable++; s.scansUsable += r.pop; if (r.per100.fibre != null) s.fibre++; if (r.serving) s.serving++; if (r.updated >= '2024') s.since2024++;
       keep[m].push([m, r]); if (keep[m].length > 3 * o.size) keep[m] = keep[m].sort(order).slice(0, o.size);
     });
   }
   o.markets.forEach(function (m) { keep[m] = B.dedupe(keep[m].sort(order).slice(0, o.size).map(function (k) { return k[1]; })).rows.sort(function (a, b) { return b.pop - a.pop; }); });
-  return { lines: lines, broken: broken, stats: st, keep: keep, shard: shard, all: all, usable: allOk, know: U.learn(kinds), odd: oddN };
+  return { lines: lines, broken: broken, stats: st, keep: keep, shard: shard, all: all, usable: allOk, why: why, know: U.learn(kinds), odd: oddN };
 }
 async function main() {
   var a = process.argv.slice(2), opt = function (k, d) { var i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; }, out = opt('out', path.join(__dirname, 'out', 'packs')); fs.mkdirSync(out, { recursive: true });
@@ -52,7 +54,7 @@ async function main() {
     man.codes = { products: n, files: R.shard.size, bytes: tot, largest: big }; console.log('look-up files:', JSON.stringify(man.codes));
   }
   fs.writeFileSync(path.join(out, 'usual.json'), JSON.stringify(R.know)); man.kinds = Object.keys(R.know).length; man.unusual = R.odd;
-  fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(man, null, 1)); fs.writeFileSync(path.join(out, 'coverage.json'), JSON.stringify({ lines: R.lines, broken: R.broken, markets: R.stats }, null, 1));
+  fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(man, null, 1)); fs.writeFileSync(path.join(out, 'coverage.json'), JSON.stringify({ lines: R.lines, broken: R.broken, markets: R.stats }, null, 1)); if (a.indexOf('--why') >= 0) fs.writeFileSync(path.join(out, 'why.json'), JSON.stringify(R.why));
   console.log(R.lines + ' lines, ' + R.broken + ' unreadable, ' + Math.round((Date.now() - t) / 1000) + ' s, ' + Math.round(process.resourceUsage().maxRSS / 1024) + ' MB at most');
   Object.keys(R.stats).forEach(function (m) { var s = R.stats[m]; if (s.products) console.log(m, s.products + ' products', Math.round(s.usable / s.products * 100) + '% usable', s.scans ? Math.round(s.scansUsable / s.scans * 100) + '% of scans' : '', JSON.stringify(s.refused)); });
   if (held.length) { console.error('Held back, last pack kept: ' + held.join('; ')); process.exit(1); }

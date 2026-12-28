@@ -1,7 +1,7 @@
 # Run by hand, once: measures what the real file holds and keeps the answers on a branch called "measured", replaced each time so nothing piles up.
 # Needs no key, no hosting and no account beyond GitHub, which runs it free in a public repository.
 name: Measure coverage
-on: { workflow_dispatch: {} }
+on: { workflow_dispatch: { inputs: { labels: { type: boolean, default: false, description: Label photographs as well } } } }
 permissions: { contents: write }
 concurrency: measure
 jobs:
@@ -19,10 +19,11 @@ jobs:
           set -o pipefail
           mkdir -p measured/packs && mkfifo pipe
           node bench/basket.js pipe --gz --n 40 --out measured/basket.json > measured/basket.txt & B=$!
-          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | tee pipe | node update.js - --gz --shards --size 20000 --out measured/packs | tee measured/packs.txt
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | tee pipe | node update.js - --gz --shards --why --size 20000 --out measured/packs | tee measured/packs.txt
           wait $B
       # a couple of hundred label photographs, small enough to read and no larger
-      - run: |
+      - if: inputs.labels
+        run: |
           sudo apt-get install -yqq imagemagick > /dev/null && node bench/labels.js measured/basket.json measured/labels
           mogrify -auto-orient -strip -resize '900x900>' -quality 72 measured/labels/*.jpg
       # what is on real shelves, from Open Prices, against the whole look-up. The look-up itself is too large to keep here
