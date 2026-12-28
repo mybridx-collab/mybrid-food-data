@@ -7,7 +7,7 @@ var fs = require('fs'), path = require('path');
   for (var g of Object.keys(B)) { var n = 0;
     for (var x of B[g].pick) { if (n >= each) break; if (!x.ok || !x.photo || !/^\d+$/.test(x.code) || !/^https:\/\/images\.openfoodfacts\.org\//.test(x.photo)) continue;
       if (!got[x.code]) { await new Promise(function (r) { setTimeout(r, 1000); });
-        try { var r = await fetch(x.photo, { headers: { 'User-Agent': 'Mybrid-food-packs/1.0' } }); if (!r.ok) continue; fs.writeFileSync(path.join(dir, x.code + '.jpg'), Buffer.from(await r.arrayBuffer())); got[x.code] = 1; } catch (e) { continue; } }
+        try { var r = await fetch(x.photo, { headers: { 'User-Agent': 'Mybrid-food-packs/1.0' }, signal: AbortSignal.timeout(15000) }); if (!r.ok) continue; fs.writeFileSync(path.join(dir, x.code + '.jpg'), Buffer.from(await r.arrayBuffer())); got[x.code] = 1; } catch (e) { continue; } }
       n++; out.push({ group: g, code: x.code, name: x.name, brand: x.brand, per100: x.per100, serving: x.serving, page: 'https://world.openfoodfacts.org/product/' + x.code }); } }
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(out, null, 1)); console.log(Object.keys(got).length + ' label photographs');
 })();
