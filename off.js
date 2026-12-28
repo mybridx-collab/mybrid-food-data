@@ -10,6 +10,8 @@ function stateOf(n) {
   if (/\b(dry|dried|dehydrated)\b/.test(n)) return 'dry';
   return '';
 }
+/* names typed all in capitals or with none are set like the rest; anything mixed is as somebody meant it */
+function tidy(n) { n = String(n || '').replace(/\s+/g, ' ').trim(); if (n.length > 4 && n === n.toUpperCase() && /[A-Z]{4}/.test(n)) n = n.toLowerCase(); return n.charAt(0).toUpperCase() + n.slice(1); }
 function rec(o) { return Object.assign({ brand: '', gtin: '', unit: 'g', state: stateOf(o.name), serving: null, markets: [], group: '', updated: '', lt: [] }, o); }
 /* Open Food Facts, one JSON product a line (or one product from its API). Typed in by volunteers from the pack. Kept in a database of its
    own: its licence asks that anything merged with it is given away on the same terms */
@@ -26,8 +28,9 @@ function offRow(p) {
   var qty = String(p.quantity || ''), ml = set ? set.per === '100ml' : (nu.nutrition_data_per || p.nutrition_data_per) === '100ml' || /\d\s*(ml|cl|dl|l|litres?|fl\.? ?oz)\b/i.test(qty) && !/\d\s*(g|kg|oz)\b/i.test(qty);
   var tags = Array.isArray(p.countries_tags) ? p.countries_tags : String(p.countries_tags || '').split(','), mk = tags.map(function (t) { return OFF_MARKET[t]; }).filter(Boolean);
   var kj = g('energy-kj'), kcal = g('energy-kcal'); if (kcal == null && kj != null) kcal = kj / 4.184;
-  /* only an energy that was typed in can disagree with the other: Open Food Facts works out a missing kJ from the macros, which knows nothing of sweeteners */
-  var kjSaid = set ? num(((set.nutrients || {})['energy-kj'] || {}).value) : kj;
+  /* only an energy that was typed in can disagree with the other: Open Food Facts works out a missing kJ from the macros,
+     marking the older ones ~. That knows nothing of sweeteners, and the macros are held against the calories themselves in any case */
+  var kjo = set && (set.nutrients || {})['energy-kj'] || {}, kjSaid = !set ? kj : kjo.modifier === '~' ? null : num(kjo.value);
   var protein = g('proteins'), fat = g('fat'), fi = g('fiber'), cb = g('carbohydrates'), total = set ? g('carbohydrates-total') : null;
   /* a pack sold only in the US or Canada is typed in with its label's carbohydrate, which counts fibre */
   var na = mk.length > 0 && mk.every(function (m) { return m === 'us' || m === 'ca'; });
@@ -40,6 +43,6 @@ function offRow(p) {
   var all = num(p.product_quantity), pq = String(p.quantity || '').match(/^\s*(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l)\s*(?:e|\u212e)?\s*$/i); if (!(all > 0) && pq) all = +pq[1].replace(',', '.') * { g: 1, kg: 1000, ml: 1, cl: 10, l: 1000 }[pq[2].toLowerCase()];
   if (all > 0 && sq > 1.05 * all) sq = 0;
   var basis = Object.keys(fromEst).some(function (k) { return /^(energy|proteins|fat|carbohydrates)/.test(k); }) ? 'estimate' : src.packaging || src.manufacturer || !set ? 'label' : src.usda ? 'label' : 'estimate';
-  return { cats: cats, rec: rec({ id: 'off:' + p.code, src: 'off', basis: basis, name: String(p.product_name_en || p.product_name || '').trim(), brand: String(brand).split(',')[0].replace(/^[a-z]{2}:/, '').trim(), gtin: L.gtin(p.code), unit: ml ? 'ml' : 'g', per100: { kcal: kcal, protein: protein, carbs: cb, fat: fat, fibre: fi }, serving: sq > 0 ? { q: sq, label: String(p.serving_size || '').trim() } : null, markets: mk, group: cats.slice(-1)[0] || '', updated: +p.last_modified_t ? new Date(p.last_modified_t * 1000).toISOString().slice(0, 10) : '', pop: +p.unique_scans_n || 0, note: [naNoFibre ? 'carbs-may-include-fibre' : '', set && set.preparation === 'prepared' ? 'as-prepared' : '', comp ? 'energy-from-macros' : ''].filter(Boolean).join(' ') }), extra: { kj: kjSaid, polyols: g('polyols'), alcohol: ml ? (g('alcohol') || num(nu.alcohol_100g) || 0) * 0.789 : null } };
+  return { cats: cats, rec: rec({ id: 'off:' + p.code, src: 'off', basis: basis, name: tidy(p.product_name_en || p.product_name), brand: String(brand).split(',')[0].replace(/^[a-z]{2}:/, '').trim(), gtin: L.gtin(p.code), unit: ml ? 'ml' : 'g', per100: { kcal: kcal, protein: protein, carbs: cb, fat: fat, fibre: fi }, serving: sq > 0 ? { q: sq, label: String(p.serving_size || '').trim() } : null, markets: mk, group: cats.slice(-1)[0] || '', updated: +p.last_modified_t ? new Date(p.last_modified_t * 1000).toISOString().slice(0, 10) : '', pop: +p.unique_scans_n || 0, note: [naNoFibre ? 'carbs-may-include-fibre' : '', set && set.preparation === 'prepared' ? 'as-prepared' : '', comp ? 'energy-from-macros' : ''].filter(Boolean).join(' ') }), extra: { kj: kjSaid, polyols: g('polyols'), alcohol: ml ? (g('alcohol') || num(nu.alcohol_100g) || 0) * 0.789 : null } };
 }
-module.exports = { rec: rec, stateOf: stateOf, offRow: offRow, OFF_MARKET: OFF_MARKET };
+module.exports = { tidy: tidy, rec: rec, stateOf: stateOf, offRow: offRow, OFF_MARKET: OFF_MARKET };

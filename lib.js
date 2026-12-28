@@ -46,7 +46,10 @@ function gtinTry(raw) { var c = String(raw || '').replace(/\D/g, ''), a = gtin(c
 
 /* ---------- can the figures be true? ---------- */
 /* energy the macros hold, by the UK and EU label factors: fibre 2, polyols 2.4, alcohol 7 */
-function atwater(p, extra) { extra = extra || {}; return 4 * (p.protein || 0) + 4 * ((p.carbs || 0) - (extra.polyols || 0)) + 9 * (p.fat || 0) + 2 * (p.fibre || 0) + 2.4 * (extra.polyols || 0) + 7 * (extra.alcohol || 0) + 3 * (extra.acids || 0); }
+function atwater(p, extra) { extra = extra || {};
+  /* CoFID writes carbohydrate as sugar and counts it at 3.75, and its energy leaves fibre out */
+  if (extra.mono) return 4 * (p.protein || 0) + 3.75 * (p.carbs || 0) + 9 * (p.fat || 0) + 7 * (extra.alcohol || 0);
+  return 4 * (p.protein || 0) + 4 * ((p.carbs || 0) - (extra.polyols || 0)) + 9 * (p.fat || 0) + 2 * (p.fibre || 0) + 2.4 * (extra.polyols || 0) + 7 * (extra.alcohol || 0) + 3 * (extra.acids || 0); }
 function check(r, extra) {
   var p = r.per100, bad = [], warn = [];
   if (!r.name || !String(r.name).trim()) bad.push('no-name');
