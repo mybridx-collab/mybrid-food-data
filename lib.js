@@ -50,6 +50,12 @@ function atwater(p, extra) { extra = extra || {};
   /* CoFID writes carbohydrate as sugar and counts it at 3.75, and its energy leaves fibre out */
   if (extra.mono) return 4 * (p.protein || 0) + 3.75 * (p.carbs || 0) + 9 * (p.fat || 0) + 7 * (extra.alcohol || 0);
   return 4 * (p.protein || 0) + 4 * ((p.carbs || 0) - (extra.polyols || 0)) + 9 * (p.fat || 0) + 2 * (p.fibre || 0) + 2.4 * (extra.polyols || 0) + 7 * (extra.alcohol || 0) + 3 * (extra.acids || 0); }
+/* calories lower than the macros hold, explained by the pack itself: it names a sweetener that holds less energy than sugar, and the amount it would
+   take to make up the difference is no more than the carbohydrate that is not sugar. Without both, the figures disagree and are refused */
+function sweetened(p, extra, e) {
+  if (!extra || !extra.sweet || extra.polyols != null || extra.sugars == null || p.carbs == null) return false;
+  var room = p.carbs - extra.sugars, need = (e - p.kcal) / (extra.sweet === 'erythritol' ? 4 : 1.6); return room > 0 && need <= room + 1;
+}
 function check(r, extra) {
   var p = r.per100, bad = [], warn = [];
   if (!r.name || !String(r.name).trim()) bad.push('no-name');
@@ -69,7 +75,7 @@ function check(r, extra) {
        listed, or energy from something else in it (polyols, alcohol), can only make the energy read higher than the macros hold */
     var give = Math.max(12, 0.1 * Math.max(k, e)), over = give + (p.fibre == null ? 16 : 0);
     if (Math.abs(k / 4.184 - e) < Math.max(12, 0.12 * e) && k > e + over) bad.push('kj-as-kcal');
-    else if (k > e + over || k < e - give) bad.push('energy-macros-disagree');
+    else if (k > e + over || k < e - give && !sweetened(p, extra, e)) bad.push('energy-macros-disagree');
   }
   return { ok: !bad.length, bad: bad, warn: warn };
 }

@@ -1,0 +1,41 @@
+# Run by hand: answers a set of questions from the whole file and keeps them on a branch called "probe", replaced each time. No key, no hosting.
+name: Probe
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env: { NODE_OPTIONS: '--max-old-space-size=11000' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # USDA Branded Foods, public domain (CC0 1.0)
+      - run: |
+          mkdir -p probe && curl -fsSL --retry 5 https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_csv_2026-10-29.zip -o /tmp/fdc.zip && python3 bench/fdc.py /tmp/fdc.zip probe/fdc.tsv && gzip -9 probe/fdc.tsv && ls -la probe; rm -f /tmp/fdc.zip
+      - run: |
+          pip install -q pyarrow && curl -fsSL --retry 3 https://huggingface.co/datasets/openfoodfacts/open-prices/resolve/main/prices.parquet -o /tmp/prices.parquet
+          python3 - <<'PY'
+          import json, pyarrow.parquet as pq
+          t = pq.read_table('/tmp/prices.parquet', columns=['product_code', 'location_osm_address_country_code']).to_pylist(); o = {}
+          for r in t:
+              c, m = str(r['product_code'] or ''), r['location_osm_address_country_code']
+              if m in ('US', 'CA', 'GB', 'IE', 'AU') and c.isdigit(): o.setdefault(m, set()).add(c)
+          json.dump({k: sorted(v) for k, v in o.items()}, open('/tmp/codes.json', 'w'))
+          PY
+      - shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/probe.js - --gz --codes /tmp/codes.json --out probe
+      - continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          sudo apt-get install -yqq imagemagick > /dev/null && node bench/labels.js probe/pick.json probe/labels --each 45
+          mogrify -auto-orient -strip -resize '900x900>' -quality 72 probe/labels/*.jpg
+      - run: |
+          cp README.md probe/ && gzip -9 probe/sweet.jsonl probe/sport.jsonl && cd probe && git init -q -b probe
+          git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
+          git add -A && git commit -qm "Probe $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe

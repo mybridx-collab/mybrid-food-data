@@ -16,6 +16,13 @@ function rec(o) { return Object.assign({ brand: '', gtin: '', unit: 'g', state: 
 /* Open Food Facts, one JSON product a line (or one product from its API). Typed in by volunteers from the pack. Kept in a database of its
    own: its licence asks that anything merged with it is given away on the same terms */
 var OFF_MARKET = { 'en:united-kingdom': 'gb', 'en:ireland': 'ie', 'en:united-states': 'us', 'en:canada': 'ca', 'en:australia': 'au', 'en:new-zealand': 'nz', 'en:france': 'fr', 'en:germany': 'de', 'en:spain': 'es', 'en:italy': 'it', 'en:netherlands': 'nl', 'en:belgium': 'be', 'en:luxembourg': 'lu', 'en:austria': 'at', 'en:switzerland': 'ch', 'en:portugal': 'pt', 'en:sweden': 'se', 'en:denmark': 'dk', 'en:finland': 'fi', 'en:norway': 'no', 'en:poland': 'pl', 'en:czech-republic': 'cz', 'en:slovakia': 'sk', 'en:hungary': 'hu', 'en:romania': 'ro', 'en:bulgaria': 'bg', 'en:greece': 'gr', 'en:croatia': 'hr', 'en:slovenia': 'si', 'en:estonia': 'ee', 'en:latvia': 'lv', 'en:lithuania': 'lt', 'en:cyprus': 'cy', 'en:malta': 'mt' };
+/* sweeteners that are carbohydrate on a label and hold less energy than sugar: 2.4 kcal a gram, erythritol none. Few contributors type their amount in, but
+   the pack names them, as an additive number or in words */
+var POLYOL = /^en:(e4(20|21|22)(i|ii)?|e953|e96[4-7](i|ii)?|sorbitol|mannitol|glycerol|glycerin|isomalt|maltitol|maltitol-syrup|lactitol|xylitol|polyglycitol|polyglycitol-syrup)$/, ERYTH = /^en:(e968|erythritol)$/;
+function sweet(p) {
+  var t = [].concat(p.additives_tags || [], p.ingredients_tags || []); if (typeof p.additives_tags === 'string' || typeof p.ingredients_tags === 'string') t = String([p.additives_tags, p.ingredients_tags]).split(',');
+  return t.some(function (x) { return ERYTH.test(x); }) ? 'erythritol' : t.some(function (x) { return POLYOL.test(x); }) ? 'polyol' : '';
+}
 /* reads a product in any of its three shapes: the nested nutrition of API 3.5 and the nightly JSON file, the older flat "nutriments", and
    a row of the CSV file. Only the first says where a figure came from, and a figure Open Food Facts worked out itself from the ingredients
    or the category is not on any label, so basis is 'estimate' and it is never packed or shown as the product's own */
@@ -34,6 +41,8 @@ function offRow(p) {
   var protein = g('proteins'), fat = g('fat'), fi = g('fiber'), cb = g('carbohydrates'), total = set ? g('carbohydrates-total') : null;
   /* a pack sold only in the US or Canada is typed in with its label's carbohydrate, which counts fibre */
   var na = mk.length > 0 && mk.every(function (m) { return m === 'us' || m === 'ca'; });
+  /* an amount from the label, not one worked out from the recipe */
+  var said = function (k) { if (!set) return g(k); var o = (set.nutrients || {})[k]; return o && o.source !== 'estimate' && o.modifier !== '~' ? g(k) : null; };
   /* a fibre that was only estimated is not known, and says nothing against the figures that were read from the label */
   if (fromEst.fiber) fi = null;
   if (total != null && cb == null) { cb = total; na = true; }
@@ -43,6 +52,6 @@ function offRow(p) {
   var all = num(p.product_quantity), pq = String(p.quantity || '').match(/^\s*(\d+(?:[.,]\d+)?)\s*(g|kg|ml|cl|l)\s*(?:e|\u212e)?\s*$/i); if (!(all > 0) && pq) all = +pq[1].replace(',', '.') * { g: 1, kg: 1000, ml: 1, cl: 10, l: 1000 }[pq[2].toLowerCase()];
   if (all > 0 && sq > 1.05 * all) sq = 0;
   var basis = Object.keys(fromEst).some(function (k) { return /^(energy|proteins|fat|carbohydrates)/.test(k); }) ? 'estimate' : src.packaging || src.manufacturer || !set ? 'label' : src.usda ? 'label' : 'estimate';
-  return { cats: cats, rec: rec({ id: 'off:' + p.code, src: 'off', basis: basis, name: tidy(p.product_name_en || p.product_name), brand: String(brand).split(',')[0].replace(/^[a-z]{2}:/, '').trim(), gtin: L.gtin(p.code), unit: ml ? 'ml' : 'g', per100: { kcal: kcal, protein: protein, carbs: cb, fat: fat, fibre: fi }, serving: sq > 0 ? { q: sq, label: String(p.serving_size || '').trim() } : null, markets: mk, group: cats.slice(-1)[0] || '', updated: +p.last_modified_t ? new Date(p.last_modified_t * 1000).toISOString().slice(0, 10) : '', pop: +p.unique_scans_n || 0, note: [naNoFibre ? 'carbs-may-include-fibre' : '', set && set.preparation === 'prepared' ? 'as-prepared' : '', comp ? 'energy-from-macros' : ''].filter(Boolean).join(' ') }), extra: { kj: kjSaid, polyols: g('polyols'), alcohol: ml ? (g('alcohol') || num(nu.alcohol_100g) || 0) * 0.789 : null } };
+  return { cats: cats, rec: rec({ id: 'off:' + p.code, src: 'off', basis: basis, name: tidy(p.product_name_en || p.product_name), brand: String(brand).split(',')[0].replace(/^[a-z]{2}:/, '').trim(), gtin: L.gtin(p.code), unit: ml ? 'ml' : 'g', per100: { kcal: kcal, protein: protein, carbs: cb, fat: fat, fibre: fi }, serving: sq > 0 ? { q: sq, label: String(p.serving_size || '').trim() } : null, markets: mk, group: cats.slice(-1)[0] || '', updated: +p.last_modified_t ? new Date(p.last_modified_t * 1000).toISOString().slice(0, 10) : '', pop: +p.unique_scans_n || 0, note: [naNoFibre ? 'carbs-may-include-fibre' : '', set && set.preparation === 'prepared' ? 'as-prepared' : '', comp ? 'energy-from-macros' : ''].filter(Boolean).join(' ') }), extra: { kj: kjSaid, polyols: said('polyols'), sugars: said('sugars'), sweet: sweet(p), alcohol: ml ? (g('alcohol') || num(nu.alcohol_100g) || 0) * 0.789 : null } };
 }
 module.exports = { tidy: tidy, rec: rec, stateOf: stateOf, offRow: offRow, OFF_MARKET: OFF_MARKET };
