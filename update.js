@@ -33,6 +33,8 @@ async function read(input, o) {
       allOk++; if (shard) { var sk = H.name(r.gtin), sl = shard.get(sk); if (!sl) shard.set(sk, sl = new Map()); var was = sl.get(r.gtin); if (!was || was[1] < r.updated) sl.set(r.gtin, [JSON.stringify(B.pack([r])[0].slice(1)), r.updated]); } }
     r.markets.filter(function (m, i, l) { return want[m] && l.indexOf(m) === i; }).forEach(function (m) {
       var s = st[m]; s.products++; s.scans += r.pop; if (bad.length) { var nb = s.refused[bad[0]] = (s.refused[bad[0]] || 0) + 1, wk = m + ' ' + bad[0]; if (nb % 97 === 1 && (why[wk] = why[wk] || []).length < 12) why[wk].push({ code: J.code, name: r.name, brand: r.brand, per100: r.per100, extra: x.extra, said: J.nutrition && J.nutrition.aggregated_set || null }); return; }
+      /* measured only, nothing is refused for it: how many usable products the source itself marks as far outside their category's calories */
+      if ((J.data_quality_warnings_tags || []).some(function (t) { return /^en:nutrition-value-very-(low|high)-for-category-energy$/.test(t); })) { s.farEnergy = (s.farEnergy || 0) + 1; s.farEnergyScans = (s.farEnergyScans || 0) + r.pop; var fk = m + ' far-energy'; if (s.farEnergy % 23 === 1 && (why[fk] = why[fk] || []).length < 25) why[fk].push({ code: J.code, name: r.name, brand: r.brand, per100: r.per100, cats: x.cats.slice(-2) }); }
       s.usable++; s.scansUsable += r.pop; if (r.per100.fibre != null) s.fibre++; if (r.serving) s.serving++; if (r.updated >= '2024') s.since2024++;
       keep[m].push([m, r]); if (keep[m].length > 3 * o.size) keep[m] = keep[m].sort(order).slice(0, o.size);
     });
