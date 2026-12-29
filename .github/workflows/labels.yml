@@ -1,6 +1,6 @@
 # Run by hand: fetches the label photographs of the products listed in sample.json, to be read against their stored figures. Kept on a branch called "labels".
 name: Label photographs
-on: { workflow_dispatch: { inputs: { fields: { type: boolean, default: false, description: 'what Open Food Facts records about sample-codes.json, instead of photographs' } } } }
+on: { workflow_dispatch: { inputs: { fields: { type: boolean, default: false, description: 'what Open Food Facts records about sample-codes.json, instead of photographs' }, both: { type: boolean, default: false, description: 'draw the sample from the barcodes in both-codes.json first' } } } }
 permissions: { contents: write }
 jobs:
   labels:
@@ -17,6 +17,11 @@ jobs:
           curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/fields.js - --gz --codes sample-codes.json --out f/fields.json || [ -s f/fields.json ]
           cp README.md f/ && cd f && git init -q -b fields && git config user.name food-packs && git config user.email food-packs@users.noreply.github.com && git add -A && git commit -qm Fields
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fields
+      - if: inputs.both
+        shell: bash
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/basket.js - --gz --n 150 --codes both-codes.json --out sample.json
       - if: ${{ !inputs.fields }}
         run: |
           sudo apt-get install -yqq imagemagick > /dev/null && node bench/labels.js sample.json out/labels --each 40
