@@ -1,6 +1,6 @@
-# The weekly update, for a public repository of its own (for example mybrid-food-data): not installed anywhere, and nothing here runs in this one.
-# Public because GitHub runs it free there, and because the licence of Open Food Facts asks for the checked packs to be offered to everyone.
-# It holds only these scripts and two reports: no app code, no keys (the hosting token is a secret GitHub keeps), nothing about customers.
+# The weekly food update. Public because GitHub runs it free here, and because the licence of Open Food Facts asks for the checked packs to be offered to everyone.
+# This repository holds only food and race scripts and public data: no app code, no keys (the hosting token is a secret GitHub keeps), nothing about customers.
+# Races have a job of their own (races.yml): neither reads, waits for or can fail the other.
 name: Update food packs
 on:
   schedule: [{ cron: '17 3 * * 1' }]
@@ -9,32 +9,52 @@ permissions: { contents: write }
 concurrency: update
 jobs:
   update:
-    # nothing runs until hosting is chosen and FOOD_BASE is set
-    if: ${{ vars.FOOD_BASE != '' }}
+    # nothing runs until the Cloudflare account is connected
+    if: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env: { BASE: '${{ vars.FOOD_BASE }}' }
+    timeout-minutes: 150
+    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: sh site.sh
       # last week's packs, for the check on what changed. The first run has none
       - run: |
-          mkdir -p packs && curl -fsS "$BASE/manifest.json" -o last.json || exit 0
-          for f in usual.json $(node -p 'Object.values(JSON.parse(require("fs").readFileSync("last.json")).packs).map(p=>p.file).join(" ")'); do curl -fsS --retry 3 "$BASE/$f" -o "packs/$f"; done
+          mkdir -p packs && curl -fsS "$FOOD_BASE/manifest.json" -o last.json || exit 0
+          for f in usual.json $(node -p 'Object.values(JSON.parse(require("fs").readFileSync("last.json")).packs).map(p=>p.file).join(" ")'); do curl -fsS --retry 3 "$FOOD_BASE/$f" -o "packs/$f"; done
       # read as it downloads, so the file never has to fit on the disk
       - run: |
           set -o pipefail
           curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node update.js - --gz --shards --out packs
       # the shorter lists the app keeps on the phone, and what a download of one is checked against
       - run: node apppacks.js packs --out packs/app
-      # anything that failed above has stopped the run, and what is online stays as it was
-      - run: cp _headers packs/ && npx --yes wrangler@4 deploy
-        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
-      # only the two small reports are kept here: packs of this size, every week, would swell the repository
+      # US branded foods (USDA, public domain), behind Open Food Facts and in files of their own. A new release is found by itself, twice a year
+      - id: usda
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          ZIP=$(curl -fsSL https://fdc.nal.usda.gov/download-datasets | grep -oE 'FoodData_Central_branded_food_csv_[0-9]{4}-[0-9]{2}-[0-9]{2}\.zip' | sort -u | tail -1 || true)
+          curl -fsSL --retry 5 "https://fdc.nal.usda.gov/fdc-datasets/${ZIP:-FoodData_Central_branded_food_csv_2026-10-29.zip}" -o /tmp/fdc.zip
+          python3 bench/fdc.py /tmp/fdc.zip /tmp/fdc.tsv && node --max-old-space-size=6000 usda.js /tmp/fdc.tsv packs
+      # if that failed, last week's US files are put back, so they stay online
+      - if: steps.usda.outcome == 'failure'
+        run: |
+          rm -rf packs/usda && mkdir -p packs/usda && echo "US branded foods" >> /tmp/held
+          curl -fsS "$FOOD_BASE/usda.json" -o packs/usda.json || exit 0
+          for i in $(seq -w 0 999); do curl -fsS --retry 3 "$FOOD_BASE/usda/$i.json" -o "packs/usda/$i.json" || rm -f "packs/usda/$i.json"; done
+      # anything that failed above has stopped the run, and what is online stays as it was. Cloudflare keeps each version, so any week can be put back (rollback.yml)
+      - run: cp _headers packs/ && npx --yes wrangler@4 deploy --message "Food packs $(date -u +%F)"
+      # what phones will fetch is fetched back and compared before the run is called good
       - run: |
-          mkdir -p reports && cp packs/manifest.json packs/coverage.json reports/
+          sleep 20; for f in manifest.json app/app.json; do curl -fsS --retry 5 --retry-delay 10 "$FOOD_BASE/$f" | cmp - "packs/$f"; done
+      # only the small reports are kept here: packs of this size, every week, would swell the repository
+      - run: |
+          mkdir -p reports && cp packs/manifest.json packs/coverage.json packs/app/app.json reports/ && (cp packs/usda.json reports/ || true)
           git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
           git add reports && (git diff --cached --quiet || git commit -m "Food packs $(date -u +%F)") && git push
       # a country whose new list failed its check was published with last week's; the run still ends as failed, so GitHub emails the owner
-      - run: node -e 'const h=JSON.parse(require("fs").readFileSync("packs/manifest.json")).held;if(h){console.error("Last week kept for: "+h.join("; "));process.exit(1)}'
+      - run: |
+          node -e 'const h=JSON.parse(require("fs").readFileSync("packs/manifest.json")).held;if(h){console.error("Last week kept for: "+h.join("; "));process.exit(1)}'
+          if [ -s /tmp/held ]; then echo "Last version kept for: $(cat /tmp/held)" >&2; exit 1; fi

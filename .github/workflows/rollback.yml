@@ -1,0 +1,32 @@
+# Run by hand: puts an earlier version of the food packs or the race list back online. Each is rolled back on its own.
+name: Roll back
+on:
+  workflow_dispatch:
+    inputs:
+      site: { type: choice, options: [races, food], description: 'Which to roll back' }
+      version: { type: string, required: false, description: 'Food: a Cloudflare version ID (empty: the one before). Races: a commit of races/published.json (empty: the one before)' }
+permissions: { contents: write }
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sh site.sh
+      - if: inputs.site == 'food'
+        run: npx --yes wrangler@4 rollback ${{ inputs.version }} --name mybrid-food --message "Rolled back by hand $(date -u +%F)"
+      # the list and the research are both set back, so next week's run starts from the good list and not from what was wrong
+      - if: inputs.site == 'races'
+        run: |
+          C="${{ inputs.version }}"; [ -n "$C" ] || C=$(git log --format=%H -n 2 -- races/published.json | tail -1)
+          git show "$C:races/published.json" > /tmp/back.json && node -e 'if(!JSON.parse(require("fs").readFileSync("/tmp/back.json")).events.length)process.exit(1)'
+          cp /tmp/back.json races/published.json && cp /tmp/back.json races/candidates.json
+          mkdir -p races/site && node -e 'const j=JSON.parse(require("fs").readFileSync("races/published.json"));require("fs").writeFileSync("races/site/races.json",JSON.stringify({made:j.made,events:j.events}))'
+          cp races/_headers races/site/ && (cd races && npx --yes wrangler@4 deploy --message "Races rolled back to $C")
+          sleep 20; curl -fsS --retry 5 --retry-delay 10 "$RACE_BASE/races.json" | cmp - races/site/races.json
+          git config user.name race-list && git config user.email race-list@users.noreply.github.com
+          git add races && git commit -m "Races rolled back to $C" && git push

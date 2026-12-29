@@ -1,0 +1,29 @@
+# Run by hand, once, after the Cloudflare token and account ID are set: proves the connection and puts both sites up for the first time with what is already checked.
+# It writes where they live to reports/site.json. Nothing in the app points at them until that address is set there.
+name: Connect hosting
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: '[ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "Set the secret CLOUDFLARE_API_TOKEN and the variable CLOUDFLARE_ACCOUNT_ID first." >&2; exit 1; }'
+      - run: sh site.sh && node races/test.js
+      - run: |
+          mkdir -p races/site && node -e 'const j=JSON.parse(require("fs").readFileSync("races/published.json"));require("fs").writeFileSync("races/site/races.json",JSON.stringify({made:j.made,events:j.events}))'
+          cp races/_headers races/site/ && (cd races && npx --yes wrangler@4 deploy --message "First connection")
+          sleep 20; curl -fsS --retry 5 --retry-delay 10 "$RACE_BASE/races.json" | cmp - races/site/races.json
+      # the food site starts empty but for a note: the first weekly run fills it
+      - run: |
+          mkdir -p packs && cp _headers packs/ && echo '{"note":"The first weekly run has not finished yet."}' > packs/hello.json
+          curl -fsS "$FOOD_BASE/manifest.json" -o /dev/null && echo "Food packs are already online: left as they are." || npx --yes wrangler@4 deploy --message "First connection"
+      - run: |
+          mkdir -p reports && echo "{\"food\":\"$FOOD_BASE\",\"races\":\"$RACE_BASE\",\"connected\":\"$(date -u +%F)\"}" > reports/site.json
+          git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
+          git add reports/site.json && (git diff --cached --quiet || git commit -m "Hosting connected") && git push
+          echo "Food: $FOOD_BASE  Races: $RACE_BASE" >> "$GITHUB_STEP_SUMMARY"

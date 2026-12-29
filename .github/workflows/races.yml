@@ -1,0 +1,40 @@
+# The race list: checked, then published by itself. It runs when the weekly research writes races/candidates.json, and once a week in case that was missed.
+# A list that fails its checks is never published: what phones have stays, and GitHub emails the owner. Foods have a job of their own (update.yml).
+name: Update races
+on:
+  push: { branches: [main], paths: ['races/candidates.json'] }
+  schedule: [{ cron: '43 20 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+concurrency: races
+jobs:
+  races:
+    if: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sh site.sh && node races/test.js
+      # no research yet: what is published is published again as it is, which also puts the site up the first time
+      - run: '[ -f races/candidates.json ] || cp races/published.json races/candidates.json'
+      # a list that fails stops the run here: nothing below happens, and GitHub emails the owner
+      - shell: bash
+        run: node races/check.js races/candidates.json races/published.json /tmp/next.json | tee /tmp/report.txt
+      - run: |
+          mkdir -p races/site && node -e 'const j=JSON.parse(require("fs").readFileSync("/tmp/next.json"));require("fs").writeFileSync("races/site/races.json",JSON.stringify({made:j.made,events:j.events}))'
+          cp races/_headers races/site/ && cd races && npx --yes wrangler@4 deploy --message "Races $(date -u +%F)"
+      - run: sleep 20; curl -fsS --retry 5 --retry-delay 10 "$RACE_BASE/races.json" | cmp - races/site/races.json
+      # the published list is kept here, one commit a change: the record of every version, and what a roll-back puts back
+      - run: |
+          cp /tmp/next.json races/published.json
+          git config user.name race-list && git config user.email race-list@users.noreply.github.com
+          git add races/published.json && (git diff --cached --quiet || git commit -m "Races $(date -u +%F): $(head -1 /tmp/report.txt)") && git push
+      # anything held back for a person to look at is raised once, as an issue, which GitHub emails
+      - run: |
+          if grep -q '^  flagged:' /tmp/report.txt; then
+            T="Races held back: $(grep '^  flagged:' /tmp/report.txt | md5sum | cut -c1-8)"
+            gh issue list --state all --search "\"$T\" in:title" --json number --jq length | grep -qx 0 && gh issue create --title "$T" --body "$(printf 'Published as usual, without these. Each needs a confirmed date or a source before it can go out.\n\n'; grep '^  flagged:' /tmp/report.txt)" || true
+          fi

@@ -1,0 +1,6 @@
+{
+  // Static files only: no code runs, so requests are free and unlimited on Cloudflare's free plan. A site of its own, so a food update can never touch it
+  "name": "mybrid-races",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
