@@ -1,7 +1,8 @@
 /* The product files the app carries:  node dev/food/apppacks.js PACKS_DIR [--size 12000] [--big 20000] [--world 8000] [--sport 8000] [--out DIR]
    PACKS_DIR is what update.js wrote (the "measured" branch of the public repository, or a weekly run). Writes www/packs/<country>.json with the products
-   scanned most there, and world.json with the best known of every country for when a customer's own has no answer. Only Open Food Facts' products go in, in files of
-   their own, so its licence covers these files and nothing else in the app. app.json lists them, with what a download is checked against. */
+   scanned most there, and world.json with the best known of every country for when a customer's own has no answer. They are Open Food Facts' products, in files of
+   their own, so its licence covers these files and nothing else in the app; where PACKS_DIR/perserving.json has the US government's entry for one entered wrongly
+   (usda.js), that one is used, marked, and in the public domain. app.json lists them, with what a download is checked against. */
 'use strict';
 /* a longer list where one of 12,000 leaves out most of what is scanned */
 var BIG = ['gb', 'us', 'fr', 'de'];
@@ -19,7 +20,8 @@ if (require.main === module) {
   var a = process.argv.slice(2), opt = function (k, d) { var i = a.indexOf('--' + k); return i < 0 ? d : +a[i + 1]; }, dir = a[0], oi = a.indexOf('--out'), out = oi < 0 ? path.join(__dirname, '../../www/packs') : a[oi + 1], man = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')), by = {}, app = { made: man.made.slice(0, 10), licence: man.licence, credit: man.credit, packs: {} };
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   var write = function (k, foods) { var j = JSON.stringify({ market: k, made: man.made.slice(0, 10), licence: man.licence, credit: man.credit, foods: foods.map(function (a) { return slim(a, k === 'sport'); }) }); fs.writeFileSync(path.join(out, k + '.json'), j); app.packs[k] = { products: foods.length, bytes: Buffer.byteLength(j), sha256: require('crypto').createHash('sha256').update(j).digest('hex') }; console.log(k, foods.length, Math.round(j.length / 1024) + ' KB', Math.round(require('zlib').gzipSync(j).length / 1024) + ' KB compressed'); };
-  Object.keys(man.packs).forEach(function (k) { var f = JSON.parse(fs.readFileSync(path.join(dir, man.packs[k].file), 'utf8')).foods;
+  var ps = path.join(dir, 'perserving.json'), US = fs.existsSync(ps) ? JSON.parse(fs.readFileSync(ps, 'utf8')).foods : {};
+  Object.keys(man.packs).forEach(function (k) { var f = JSON.parse(fs.readFileSync(path.join(dir, man.packs[k].file), 'utf8')).foods.map(function (x) { var u = US[x[3]]; return u ? [x[0]].concat(u.slice(0, 12), [x[13] || '', x[14] || 0]) : x; });
     /* sold in any country, so each keeps where; one called only "Energy gel" with no maker is no use to anybody searching */
     if (k === 'sport') return write(k, thin(f.filter(function (x) { return x[2] || x[1].split(' ').length > 3; }), opt('sport', 8000)));
     f.forEach(function (x) { var o = by[x[3]]; if (!o || (x[14] || 0) > (o[14] || 0)) by[x[3]] = x; }); write(k, thin(f, BIG.indexOf(k) >= 0 ? opt('big', 20000) : opt('size', 12000))); });

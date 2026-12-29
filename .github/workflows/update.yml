@@ -29,8 +29,6 @@ jobs:
       - run: |
           set -o pipefail
           curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node update.js - --gz --shards --out packs
-      # the shorter lists the app keeps on the phone, and what a download of one is checked against
-      - run: node apppacks.js packs --out packs/app
       # US branded foods (USDA, public domain), behind Open Food Facts and in files of their own. A new release is found by itself, twice a year
       - id: usda
         continue-on-error: true
@@ -46,6 +44,9 @@ jobs:
           rm -rf packs/usda && mkdir -p packs/usda && echo "US branded foods" >> /tmp/held
           curl -fsS "$FOOD_BASE/usda.json" -o packs/usda.json || exit 0
           for i in $(seq -w 0 999); do curl -fsS --retry 3 "$FOOD_BASE/usda/$i.json" -o "packs/usda/$i.json" || rm -f "packs/usda/$i.json"; done
+          curl -fsS "$FOOD_BASE/perserving.json" -o packs/perserving.json && node usda.js --apply packs || rm -f packs/perserving.json
+      # the shorter lists the app keeps on the phone, and what a download of one is checked against. After the US list, which stands in for entries it shows to be wrong
+      - run: node apppacks.js packs --out packs/app
       # anything that failed above has stopped the run, and what is online stays as it was. Cloudflare keeps each version, so any week can be put back (rollback.yml)
       - run: cp _headers packs/ && npx --yes wrangler@4 deploy --message "Food packs $(date -u +%F)"
       # what phones will fetch is fetched back and compared before the run is called good

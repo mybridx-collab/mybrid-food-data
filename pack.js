@@ -31,5 +31,6 @@ function changes(prev, next) {
   return { before: prev.length, after: next.length, lost: lost, moved: moved };
 }
 /* one product back from its compact form, as a record */
-function unpack(a, code) { var n = function (i) { return a[i] === undefined ? (i === 8 ? null : 0) : a[i]; }; return { id: a[0], src: 'off', kind: 'label', name: a[1], brand: a[2] || '', gtin: code || a[3], unit: a[9] ? 'ml' : 'g', per100: { kcal: n(4), protein: n(5), carbs: n(6), fat: n(7), fibre: n(8) }, serving: a[11] > 0 ? { q: a[11], label: a[12] || '' } : null, odd: / unusual/.test(' ' + (a[16] || '')) }; }
+/* one marked "usda" where its state would be is the US government's entry, standing in for one entered wrongly */
+function unpack(a, code) { var n = function (i) { return a[i] === undefined ? (i === 8 ? null : 0) : a[i]; }, us = a[10] === 'usda'; return { id: a[0], src: us ? 'fdc-branded' : 'off', from: us ? 'usda' : undefined, kind: 'label', name: a[1], brand: a[2] || '', gtin: code || a[3], unit: a[9] ? 'ml' : 'g', per100: { kcal: n(4), protein: n(5), carbs: n(6), fat: n(7), fibre: n(8) }, serving: a[11] > 0 ? { q: a[11], label: a[12] || '' } : null, odd: / unusual/.test(' ' + (a[16] || '')) }; }
 module.exports = { unpack: unpack, want: want, dedupe: dedupe, pack: pack, changes: changes };
