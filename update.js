@@ -53,11 +53,12 @@ async function main() {
     R.shard.forEach(function (m, k) { var j = '{' + Array.from(m, function (e) { return JSON.stringify(e[0]) + ':' + e[1][0]; }).join(',') + '}', z = zlib.gzipSync(j, { level: 9 }); fs.writeFileSync(path.join(sd, k + '.json'), j); tot += z.length; big = Math.max(big, z.length); n += m.size; });
     man.codes = { products: n, files: R.shard.size, bytes: tot, largest: big }; console.log('look-up files:', JSON.stringify(man.codes));
   }
+  if (held.length) man.held = held;
   fs.writeFileSync(path.join(out, 'usual.json'), JSON.stringify(R.know)); man.kinds = Object.keys(R.know).length; man.unusual = R.odd;
   fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(man, null, 1)); fs.writeFileSync(path.join(out, 'coverage.json'), JSON.stringify({ lines: R.lines, broken: R.broken, markets: R.stats }, null, 1)); if (a.indexOf('--why') >= 0) fs.writeFileSync(path.join(out, 'why.json'), JSON.stringify(R.why));
   console.log(R.lines + ' lines, ' + R.broken + ' unreadable, ' + Math.round((Date.now() - t) / 1000) + ' s, ' + Math.round(process.resourceUsage().maxRSS / 1024) + ' MB at most');
   Object.keys(R.stats).forEach(function (m) { var s = R.stats[m]; if (s.products) console.log(m, s.products + ' products', Math.round(s.usable / s.products * 100) + '% usable', s.scans ? Math.round(s.scansUsable / s.scans * 100) + '% of scans' : '', JSON.stringify(s.refused)); });
-  if (held.length) { console.error('Held back, last pack kept: ' + held.join('; ')); process.exit(1); }
+  if (held.length) { console.error('Held back, last pack kept: ' + held.join('; ')); }
 }
 module.exports = { read: read, MARKETS: MARKETS };
 if (require.main === module) main();
