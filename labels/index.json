@@ -1,0 +1,2273 @@
+[
+ {
+  "group": "sweetened other",
+  "code": "8034066308574",
+  "name": "Yogurt da bene pesca e meracuja",
+  "brand": "Milk",
+  "per100": {
+   "kcal": 39,
+   "protein": 2.8,
+   "carbs": 11,
+   "fat": 0,
+   "fibre": 0.1
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8034066308574"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0637480042093",
+  "name": "Birthday Cake Bar",
+  "brand": "Atkins",
+  "per100": {
+   "kcal": 395.83333333333,
+   "protein": 31.25,
+   "carbs": 37.5,
+   "fat": 18.75,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0637480042093"
+ },
+ {
+  "group": "sweetened other",
+  "code": "8420886319737",
+  "name": "Clix one",
+  "brand": "Clix",
+  "per100": {
+   "kcal": 137,
+   "protein": 0,
+   "carbs": 54,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8420886319737"
+ },
+ {
+  "group": "sweetened other",
+  "code": "8014914001437",
+  "name": "Fiordilatte variegato",
+  "brand": "Tonitto",
+  "per100": {
+   "kcal": 154,
+   "protein": 2.3,
+   "carbs": 28,
+   "fat": 7,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8014914001437"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0888849006168",
+  "name": "Crisp Bluberry Cobbler",
+  "brand": "Quest",
+  "per100": {
+   "kcal": 266.66666666667,
+   "protein": 26.666666666667,
+   "carbs": 33.3,
+   "fat": 11.666666666667,
+   "fibre": 16.7
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 BAR (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849006168"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5601312507857",
+  "name": "Gelado Morango Equilíbrio",
+  "brand": "Continente",
+  "per100": {
+   "kcal": 115,
+   "protein": 3.4,
+   "carbs": 19,
+   "fat": 4.9,
+   "fibre": 6.8
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/5601312507857"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5056104587218",
+  "name": "Gooey Filled Cookie",
+  "brand": "MYPROTEIN",
+  "per100": {
+   "kcal": 340,
+   "protein": 26.6666666666667,
+   "carbs": 38.6666666666667,
+   "fat": 13.3333333333333,
+   "fibre": 6.66666666666667
+  },
+  "serving": {
+   "q": 75,
+   "label": "1 1 (75 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/5056104587218"
+ },
+ {
+  "group": "sweetened other",
+  "code": "20823030",
+  "name": "Wafer con crema alla nocciola",
+  "brand": "Sondey",
+  "per100": {
+   "kcal": 466,
+   "protein": 2,
+   "carbs": 66,
+   "fat": 27,
+   "fibre": 2
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/20823030"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5941768002125",
+  "name": "Protein Bar Coconut & Milk Chocolate",
+  "brand": "Fizico",
+  "per100": {
+   "kcal": 338,
+   "protein": 26.3333333333333,
+   "carbs": 24.8333333333333,
+   "fat": 15.5,
+   "fibre": 18.5
+  },
+  "serving": {
+   "q": 60,
+   "label": "60 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5941768002125"
+ },
+ {
+  "group": "sweetened other",
+  "code": "3596710513888",
+  "name": "Noir dessert 52% Faible teneur en sucres",
+  "brand": "Auchan",
+  "per100": {
+   "kcal": 464,
+   "protein": 7.3,
+   "carbs": 49,
+   "fat": 33,
+   "fibre": 8
+  },
+  "serving": {
+   "q": 10,
+   "label": "10 g (Valeur nutritionnelles pour)"
+  },
+  "page": "https://world.openfoodfacts.org/product/3596710513888"
+ },
+ {
+  "group": "sweetened other",
+  "code": "3560070592456",
+  "name": "Edulcorant avec des extraits de stevia *",
+  "brand": "Carrefour",
+  "per100": {
+   "kcal": 236,
+   "protein": 0,
+   "carbs": 99,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 1,
+   "label": "1 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/3560070592456"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4250448339637",
+  "name": "Schoko Drops",
+  "brand": "Decocino",
+  "per100": {
+   "kcal": 421,
+   "protein": 5.8,
+   "carbs": 52,
+   "fat": 28,
+   "fibre": 9.2
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4250448339637"
+ },
+ {
+  "group": "sweetened other",
+  "code": "7037210120641",
+  "name": "Kræsj Green",
+  "brand": "Diplom-Is",
+  "per100": {
+   "kcal": 124,
+   "protein": 0.5,
+   "carbs": 27,
+   "fat": 3.1,
+   "fibre": null
+  },
+  "serving": {
+   "q": 68,
+   "label": "68g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7037210120641"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5902837740614",
+  "name": "Nutlove crunchy flakes cinnamon",
+  "brand": "",
+  "per100": {
+   "kcal": 383,
+   "protein": 4.5,
+   "carbs": 70,
+   "fat": 14,
+   "fibre": 1.8
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/5902837740614"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0058496453961",
+  "name": "Spearmint Menthe Verte Rain",
+  "brand": "5",
+  "per100": {
+   "kcal": 200,
+   "protein": 0,
+   "carbs": 80,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0058496453961"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4104720022024",
+  "name": "Bayerisch süßer Hausmachersenf",
+  "brand": "Händlmaier",
+  "per100": {
+   "kcal": 167,
+   "protein": 6.7,
+   "carbs": 36,
+   "fat": 3.1,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4104720022024"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5420006333493",
+  "name": "Chocolat lait",
+  "brand": "Leonidas",
+  "per100": {
+   "kcal": 480,
+   "protein": 7.1,
+   "carbs": 46,
+   "fat": 34,
+   "fibre": 9.1
+  },
+  "serving": {
+   "q": 100,
+   "label": "100g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5420006333493"
+ },
+ {
+  "group": "sweetened other",
+  "code": "7803520002164",
+  "name": "Zero Galletas Sin Azúcar",
+  "brand": "Ecovida",
+  "per100": {
+   "kcal": 388,
+   "protein": 4.5,
+   "carbs": 71.5,
+   "fat": 13.1,
+   "fibre": 7.5
+  },
+  "serving": {
+   "q": 25,
+   "label": "25g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7803520002164"
+ },
+ {
+  "group": "sweetened other",
+  "code": "8018699024384",
+  "name": "Senza Zuccheri Frollini Cacao & Nocciole",
+  "brand": "Probios",
+  "per100": {
+   "kcal": 410,
+   "protein": 5.8,
+   "carbs": 68,
+   "fat": 19,
+   "fibre": 2.2
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8018699024384"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0015000013745",
+  "name": "Organic Grain and Grow - Banana Mango Pineapple",
+  "brand": "Gerber",
+  "per100": {
+   "kcal": 368.42105263158,
+   "protein": 5.2631578947368,
+   "carbs": 73.684210526316,
+   "fat": 10.526315789474,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0015000013745"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0810035972650",
+  "name": "Protein Donuts Cinnamon Crumble Flavored",
+  "brand": "Legendary",
+  "per100": {
+   "kcal": 250,
+   "protein": 31.746031746031747,
+   "carbs": 26.984126984126988,
+   "fat": 9.523809523809524,
+   "fibre": 12.698412698412698
+  },
+  "serving": {
+   "q": 63,
+   "label": "63g"
+  },
+  "page": "https://world.openfoodfacts.org/product/0810035972650"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4056489023166",
+  "name": "JETgum Sugar-Free Bubblegum",
+  "brand": "JETgum",
+  "per100": {
+   "kcal": 156,
+   "protein": 0,
+   "carbs": 65,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4056489023166"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5201127030320",
+  "name": "Ion Dark Chocolate 60G - No Added Sugar",
+  "brand": "",
+  "per100": {
+   "kcal": 463,
+   "protein": 5,
+   "carbs": 63,
+   "fat": 30.5,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/5201127030320"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0085239080009",
+  "name": "Original flatbread",
+  "brand": "Archer Farms",
+  "per100": {
+   "kcal": 169.8113,
+   "protein": 13.2075,
+   "carbs": 22.6094,
+   "fat": 2.8302,
+   "fibre": 18.9
+  },
+  "serving": {
+   "q": 53,
+   "label": "1 FLATBREAD (53 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0085239080009"
+ },
+ {
+  "group": "sweetened other",
+  "code": "3456300004526",
+  "name": "Tartelettes abricot",
+  "brand": "Karéléa",
+  "per100": {
+   "kcal": 361,
+   "protein": 5.3,
+   "carbs": 67,
+   "fat": 13,
+   "fibre": 3
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/3456300004526"
+ },
+ {
+  "group": "sweetened other",
+  "code": "20017224",
+  "name": "Freshair Citron",
+  "brand": "Penny",
+  "per100": {
+   "kcal": 154,
+   "protein": 0,
+   "carbs": 64,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/20017224"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5905133528047",
+  "name": "Galaretka Konjac jagoda",
+  "brand": "Asia flavours",
+  "per100": {
+   "kcal": 2,
+   "protein": 0.1,
+   "carbs": 6.8,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 150,
+   "label": "150ml"
+  },
+  "page": "https://world.openfoodfacts.org/product/5905133528047"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0860012720071",
+  "name": "Matcha SuperLatte",
+  "brand": "Clevr",
+  "per100": {
+   "kcal": 333.3333333333333,
+   "protein": 8.333333333333334,
+   "carbs": 66.66666666666666,
+   "fat": 14.583333333333334,
+   "fibre": 4.166666666666667
+  },
+  "serving": {
+   "q": 24,
+   "label": "24g"
+  },
+  "page": "https://world.openfoodfacts.org/product/0860012720071"
+ },
+ {
+  "group": "sweetened other",
+  "code": "8809432533924",
+  "name": "Sweet Jelly C Plant Based Konjac Jelly",
+  "brand": "EveryDaze",
+  "per100": {
+   "kcal": 3.33333333333333,
+   "protein": 0,
+   "carbs": 8.66666666666667,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 150,
+   "label": "150mL"
+  },
+  "page": "https://world.openfoodfacts.org/product/8809432533924"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4081800118948",
+  "name": "High Protein Double Choc",
+  "brand": "Ehrmann",
+  "per100": {
+   "kcal": 127,
+   "protein": 9.2,
+   "carbs": 18,
+   "fat": 2.8,
+   "fibre": 5.6
+  },
+  "serving": {
+   "q": 113,
+   "label": "113g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4081800118948"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4083900000093",
+  "name": "Haselnuss Müsli-Riegel",
+  "brand": "K-Classic",
+  "per100": {
+   "kcal": 354,
+   "protein": 7.8,
+   "carbs": 64,
+   "fat": 11,
+   "fibre": 5.5
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4083900000093"
+ },
+ {
+  "group": "sweetened other",
+  "code": "8606110722096",
+  "name": "Jake vitamincandy Pineapple",
+  "brand": "Jake",
+  "per100": {
+   "kcal": 245,
+   "protein": 0.5,
+   "carbs": 88.5,
+   "fat": 0.7,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8606110722096"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4337256256087",
+  "name": "Žvýkačky Cool Clace strawberry",
+  "brand": "Penny",
+  "per100": {
+   "kcal": 162,
+   "protein": 0,
+   "carbs": 66,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4337256256087"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4030300022743",
+  "name": "Vapodrops",
+  "brand": "Vicks",
+  "per100": {
+   "kcal": 228,
+   "protein": 0,
+   "carbs": 95,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4030300022743"
+ },
+ {
+  "group": "sweetened other",
+  "code": "7804000001059",
+  "name": "Mermelada de Durazno",
+  "brand": "En Linea",
+  "per100": {
+   "kcal": 97,
+   "protein": 0.6,
+   "carbs": 33,
+   "fat": 0.1,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 15,
+   "label": "15g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7804000001059"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0875534002741",
+  "name": "Calm Gummies",
+  "brand": "Natural Vitality",
+  "per100": {
+   "kcal": 175,
+   "protein": 0,
+   "carbs": 50,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0875534002741"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5900617043078",
+  "name": "Erytrytol",
+  "brand": "Sante",
+  "per100": {
+   "kcal": 0,
+   "protein": 0,
+   "carbs": 99,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 1,
+   "label": "1.0g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5900617043078"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5060343746657",
+  "name": "Xylitol",
+  "brand": "Bulk",
+  "per100": {
+   "kcal": 240,
+   "protein": 0,
+   "carbs": 100,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 2,
+   "label": "2 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060343746657"
+ },
+ {
+  "group": "sweetened other",
+  "code": "7037421026695",
+  "name": "Lefsegodt med kanel",
+  "brand": "Vestlandslefsa",
+  "per100": {
+   "kcal": 391,
+   "protein": 4.6,
+   "carbs": 51.4,
+   "fat": 23.6,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/7037421026695"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0810035972698",
+  "name": "Mini Protein Donuts",
+  "brand": "Legendary Foods",
+  "per100": {
+   "kcal": 262.295081967213,
+   "protein": 32.78688524590164,
+   "carbs": 27.868852459016395,
+   "fat": 9.836065573770492,
+   "fibre": 9.836065573770492
+  },
+  "serving": {
+   "q": 61,
+   "label": "61g"
+  },
+  "page": "https://world.openfoodfacts.org/product/0810035972698"
+ },
+ {
+  "group": "sweetened other",
+  "code": "4030300573337",
+  "name": "Menthe verte",
+  "brand": "Vicks",
+  "per100": {
+   "kcal": 237,
+   "protein": 0,
+   "carbs": 99,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4030300573337"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0788434104500",
+  "name": "Banana nut bread",
+  "brand": "",
+  "per100": {
+   "kcal": 366.66666666667,
+   "protein": 26.666666666667,
+   "carbs": 46.666666666667,
+   "fat": 15.555555555556,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0788434104500"
+ },
+ {
+  "group": "sweetened other",
+  "code": "0071899081333",
+  "name": "Pro",
+  "brand": "Blue Bell",
+  "per100": {
+   "kcal": 89.2857142857143,
+   "protein": 9.821428571428571,
+   "carbs": 16.964285714285715,
+   "fat": 1.7857142857142858,
+   "fibre": 5.357142857142857
+  },
+  "serving": {
+   "q": 112,
+   "label": "112g"
+  },
+  "page": "https://world.openfoodfacts.org/product/0071899081333"
+ },
+ {
+  "group": "sweetened other",
+  "code": "5905279294547",
+  "name": "Luzak",
+  "brand": "",
+  "per100": {
+   "kcal": 236,
+   "protein": 0,
+   "carbs": 98,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/5905279294547"
+ },
+ {
+  "group": "sweetened other",
+  "code": "20217648",
+  "name": "Multibronch Ingwer-Orange",
+  "brand": "Bona Vita",
+  "per100": {
+   "kcal": 231,
+   "protein": 0.1,
+   "carbs": 93,
+   "fat": 0.1,
+   "fibre": 0.1
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/20217648"
+ },
+ {
+  "group": "sports",
+  "code": "0858690007843",
+  "name": "Hydration drink mix",
+  "brand": "",
+  "per100": {
+   "kcal": 363.63636363636,
+   "protein": 0,
+   "carbs": 81.8181818181815,
+   "fat": 0,
+   "fibre": 4.5454545454545
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0858690007843"
+ },
+ {
+  "group": "sports",
+  "code": "0051299111359",
+  "name": "Ginger Chews - Peppermint",
+  "brand": "Chimes",
+  "per100": {
+   "kcal": 400,
+   "protein": 2.5,
+   "carbs": 95,
+   "fat": 2.5,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0051299111359"
+ },
+ {
+  "group": "sports",
+  "code": "5600961175905",
+  "name": "Energy Gel + Cafeine",
+  "brand": "Prozis",
+  "per100": {
+   "kcal": 236,
+   "protein": 0,
+   "carbs": 59,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/5600961175905"
+ },
+ {
+  "group": "sports",
+  "code": "8410191682824",
+  "name": "Energy gels",
+  "brand": "",
+  "per100": {
+   "kcal": 274,
+   "protein": 0,
+   "carbs": 68.6,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8410191682824"
+ },
+ {
+  "group": "sports",
+  "code": "8007640965296",
+  "name": "Gel",
+  "brand": "Enervit",
+  "per100": {
+   "kcal": 324,
+   "protein": 0,
+   "carbs": 80,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 25,
+   "label": "1 portion (25 ml)"
+  },
+  "page": "https://world.openfoodfacts.org/product/8007640965296"
+ },
+ {
+  "group": "sports",
+  "code": "0810053180372",
+  "name": "Fruit Punch Electrolyte Beverage",
+  "brand": "",
+  "per100": {
+   "kcal": 3.3809523809524,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0810053180372"
+ },
+ {
+  "group": "sports",
+  "code": "0850028929933",
+  "name": "Hydrate+Immunity Electrolyte Drink Mix",
+  "brand": "",
+  "per100": {
+   "kcal": 0,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0850028929933"
+ },
+ {
+  "group": "sports",
+  "code": "5027492006018",
+  "name": "Electrolyte Energy Gel Raspberry",
+  "brand": "High 5",
+  "per100": {
+   "kcal": 151.66666666666666,
+   "protein": 0,
+   "carbs": 38.333333333333336,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 portion (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/5027492006018"
+ },
+ {
+  "group": "sports",
+  "code": "8437022348025",
+  "name": "Fuxe Fuxe Energy Gel",
+  "brand": "",
+  "per100": {
+   "kcal": 230,
+   "protein": 0.46,
+   "carbs": 50.77,
+   "fat": 2.03,
+   "fibre": 3.4
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8437022348025"
+ },
+ {
+  "group": "sports",
+  "code": "3583788207276",
+  "name": "Energy gel",
+  "brand": "Aptonia",
+  "per100": {
+   "kcal": 292,
+   "protein": 0.5,
+   "carbs": 73,
+   "fat": 0.5,
+   "fibre": null
+  },
+  "serving": {
+   "q": 32,
+   "label": "32g"
+  },
+  "page": "https://world.openfoodfacts.org/product/3583788207276"
+ },
+ {
+  "group": "sports",
+  "code": "0850061656094",
+  "name": "Sour Bursts Fruit Chews",
+  "brand": "1up",
+  "per100": {
+   "kcal": 385.7142857142857,
+   "protein": 0,
+   "carbs": 91.42857142857143,
+   "fat": 2.857142857142857,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 35,
+   "label": "8 pieces (35 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0850061656094"
+ },
+ {
+  "group": "sports",
+  "code": "0858151003247",
+  "name": "Hydrate Electrolyte",
+  "brand": "",
+  "per100": {
+   "kcal": 375,
+   "protein": 0,
+   "carbs": 87.5,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0858151003247"
+ },
+ {
+  "group": "sports",
+  "code": "0039278040043",
+  "name": "Ginger Chews",
+  "brand": "",
+  "per100": {
+   "kcal": 375,
+   "protein": 0,
+   "carbs": 100,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0039278040043"
+ },
+ {
+  "group": "sports",
+  "code": "0025675304222",
+  "name": "Strawberry Doozy Chews",
+  "brand": "",
+  "per100": {
+   "kcal": 428.57142857143,
+   "protein": 0,
+   "carbs": 94.285714285714,
+   "fat": 4.2857142857143,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0025675304222"
+ },
+ {
+  "group": "sports",
+  "code": "5600499542514",
+  "name": "Energy gummies",
+  "brand": "Prozis",
+  "per100": {
+   "kcal": 333,
+   "protein": 0,
+   "carbs": 82,
+   "fat": 0,
+   "fibre": 2.3
+  },
+  "serving": {
+   "q": 100,
+   "label": "100g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5600499542514"
+ },
+ {
+  "group": "sports",
+  "code": "0860007286988",
+  "name": "Grass-Fed Whey Isolate Protein Cookies and Cream Protein Powder Drink Mix",
+  "brand": "RAW Essentials",
+  "per100": {
+   "kcal": 371.428571428571,
+   "protein": 71.4285714285714,
+   "carbs": 14.2857142857143,
+   "fat": 2.85714285714286,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 35,
+   "label": "1 scoop (35 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0860007286988"
+ },
+ {
+  "group": "sports",
+  "code": "8007640966415",
+  "name": "Gel During",
+  "brand": "Enervit",
+  "per100": {
+   "kcal": 322,
+   "protein": 0,
+   "carbs": 80,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8007640966415"
+ },
+ {
+  "group": "sports",
+  "code": "0856100003294",
+  "name": "Vanilla plant based protein drink mix, vanilla",
+  "brand": "",
+  "per100": {
+   "kcal": 391,
+   "protein": 65.22,
+   "carbs": 17.39,
+   "fat": 6.52,
+   "fibre": 4.3
+  },
+  "serving": {
+   "q": 23,
+   "label": "1 SCOOP (23 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0856100003294"
+ },
+ {
+  "group": "sports",
+  "code": "0052000013610",
+  "name": "Watermelon electrolyte water beverage, watermelon",
+  "brand": "",
+  "per100": {
+   "kcal": 0,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 360,
+   "label": "12 OZA (360 ml)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0052000013610"
+ },
+ {
+  "group": "sports",
+  "code": "5712875324116",
+  "name": "Isotonic",
+  "brand": "Amper",
+  "per100": {
+   "kcal": 17,
+   "protein": 0,
+   "carbs": 3.9,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 750,
+   "label": "750 ml"
+  },
+  "page": "https://world.openfoodfacts.org/product/5712875324116"
+ },
+ {
+  "group": "sports",
+  "code": "8436567350098",
+  "name": "High energy gel",
+  "brand": "",
+  "per100": {
+   "kcal": 263,
+   "protein": 1.3,
+   "carbs": 64,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8436567350098"
+ },
+ {
+  "group": "sports",
+  "code": "3278930006028",
+  "name": "Gelée de mûres",
+  "brand": "André Guépratte",
+  "per100": {
+   "kcal": 252,
+   "protein": 0.4,
+   "carbs": 62,
+   "fat": 0.5,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/3278930006028"
+ },
+ {
+  "group": "sports",
+  "code": "3700225604126",
+  "name": "Isotonic Power Menthe",
+  "brand": "",
+  "per100": {
+   "kcal": 360,
+   "protein": 0,
+   "carbs": 90.1,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/3700225604126"
+ },
+ {
+  "group": "sports",
+  "code": "7611174174225",
+  "name": "Carbo Hydrogel",
+  "brand": "Sponser",
+  "per100": {
+   "kcal": 352,
+   "protein": 0,
+   "carbs": 88,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 60,
+   "label": "60g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7611174174225"
+ },
+ {
+  "group": "sports",
+  "code": "0850184008343",
+  "name": "Tumeric Curcumin Instant Drink Mix",
+  "brand": "",
+  "per100": {
+   "kcal": 200,
+   "protein": 0,
+   "carbs": 50,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0850184008343"
+ },
+ {
+  "group": "sports",
+  "code": "0858690007690",
+  "name": "Sport Hydration drink mix",
+  "brand": "",
+  "per100": {
+   "kcal": 363.63636363636,
+   "protein": 0,
+   "carbs": 86.3636363636365,
+   "fat": 0,
+   "fibre": 4.5454545454545
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0858690007690"
+ },
+ {
+  "group": "sports",
+  "code": "0083628009051",
+  "name": "Electrolyte replacement drink mix",
+  "brand": "Vitality",
+  "per100": {
+   "kcal": 360,
+   "protein": 0,
+   "carbs": 88,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 25,
+   "label": "2 scoops (25 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0083628009051"
+ },
+ {
+  "group": "sports",
+  "code": "0816254020875",
+  "name": "Chocolate Cocunt Drink Mix",
+  "brand": "",
+  "per100": {
+   "kcal": 363.63636363636,
+   "protein": 72.727272727273,
+   "carbs": 7.2727272727274,
+   "fat": 1.8181818181818001,
+   "fibre": 3.6363636363636003
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0816254020875"
+ },
+ {
+  "group": "sports",
+  "code": "00002600",
+  "name": "Protein Drink Mix",
+  "brand": "Herbalife",
+  "per100": {
+   "kcal": 387,
+   "protein": 53,
+   "carbs": 24,
+   "fat": 8.2,
+   "fibre": 1.3
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/00002600"
+ },
+ {
+  "group": "sports",
+  "code": "0850041914503",
+  "name": "Loaded Protein Cinnamon Toast Protein Drink Mix",
+  "brand": "RYSE",
+  "per100": {
+   "kcal": 388.888888888889,
+   "protein": 69.4444444444444,
+   "carbs": 11.1111111111111,
+   "fat": 6.94444444444444,
+   "fibre": 2.77777777777778
+  },
+  "serving": {
+   "q": 36,
+   "label": "1 scoop (36 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0850041914503"
+ },
+ {
+  "group": "sports",
+  "code": "0036800500389",
+  "name": "Electrolyte Solution, Strawberry",
+  "brand": "TopCare Health",
+  "per100": {
+   "kcal": 9.722222222222221,
+   "protein": 0,
+   "carbs": 2.5,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 360,
+   "label": "1 portion (360 ml)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0036800500389"
+ },
+ {
+  "group": "sports",
+  "code": "7898641075234",
+  "name": "Energy Gel Jabuticaba",
+  "brand": "DUX Nutrition Lab",
+  "per100": {
+   "kcal": 293.3333333333333,
+   "protein": 0,
+   "carbs": 73.33333333333333,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 30,
+   "label": "30 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7898641075234"
+ },
+ {
+  "group": "sports",
+  "code": "0311917193069",
+  "name": "Electrolyte solution",
+  "brand": "Walgreens",
+  "per100": {
+   "kcal": 6.9444444444444,
+   "protein": 0,
+   "carbs": 1.6666666666667,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0311917193069"
+ },
+ {
+  "group": "sports",
+  "code": "0878941009105",
+  "name": "Keto Electrolyte Powder",
+  "brand": "Trace",
+  "per100": {
+   "kcal": 0,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 6.7,
+   "label": "1 rounded scoop (6.7 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0878941009105"
+ },
+ {
+  "group": "sports",
+  "code": "0810133449740",
+  "name": "Liquid Death Electrolyte Severed Lime",
+  "brand": "Liquid Death",
+  "per100": {
+   "kcal": 292,
+   "protein": 0,
+   "carbs": 75,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 12,
+   "label": "1 stick (12 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0810133449740"
+ },
+ {
+  "group": "sports",
+  "code": "8030908218193",
+  "name": "Energy gel",
+  "brand": "tā",
+  "per100": {
+   "kcal": 333,
+   "protein": 1.3,
+   "carbs": 82,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 40,
+   "label": "40 ml"
+  },
+  "page": "https://world.openfoodfacts.org/product/8030908218193"
+ },
+ {
+  "group": "sports",
+  "code": "0817041016651",
+  "name": "Tootsie Fruit Chews",
+  "brand": "",
+  "per100": {
+   "kcal": 363.63636363636,
+   "protein": 0,
+   "carbs": 72.727272727273,
+   "fat": 7.5757575757576,
+   "fibre": 0
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0817041016651"
+ },
+ {
+  "group": "sports",
+  "code": "9421907823478",
+  "name": "Electrolyte Hydration",
+  "brand": "Nothing Naughty",
+  "per100": {
+   "kcal": 293.180369662205,
+   "protein": 0,
+   "carbs": 72,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 15,
+   "label": "1 scoop (15 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/9421907823478"
+ },
+ {
+  "group": "sports",
+  "code": "0850075212149",
+  "name": "Sour Apple Energy Chews",
+  "brand": "Skratch",
+  "per100": {
+   "kcal": 280,
+   "protein": 0,
+   "carbs": 72,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 25,
+   "label": "5 pieces (25 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0850075212149"
+ },
+ {
+  "group": "sports",
+  "code": "0193968901868",
+  "name": "Sports electrolyte beverage",
+  "brand": "Members mark",
+  "per100": {
+   "kcal": 25.4,
+   "protein": 0,
+   "carbs": 5.92,
+   "fat": 0,
+   "fibre": 0
+  },
+  "serving": {
+   "q": 355,
+   "label": "355mL"
+  },
+  "page": "https://world.openfoodfacts.org/product/0193968901868"
+ },
+ {
+  "group": "sports",
+  "code": "9421903716019",
+  "name": "Electrolyte Hydration",
+  "brand": "Pure Sports Nutrition",
+  "per100": {
+   "kcal": 361.9047619047619,
+   "protein": 0,
+   "carbs": 89.28571428571429,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 42,
+   "label": "42 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/9421903716019"
+ },
+ {
+  "group": "sports",
+  "code": "4260312160762",
+  "name": "Pure Hydratation Isotonic + Electrolytes",
+  "brand": "",
+  "per100": {
+   "kcal": 365,
+   "protein": 0,
+   "carbs": 91,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4260312160762"
+ },
+ {
+  "group": "sports",
+  "code": "0681131350556",
+  "name": "Pediatric Electrolyte Mixed Berry",
+  "brand": "Parent's Choice",
+  "per100": {
+   "kcal": 294.11764705882,
+   "protein": 0,
+   "carbs": 64.70588235294201,
+   "fat": 0,
+   "fibre": 17.647058823529
+  },
+  "serving": {
+   "q": 17,
+   "label": "1 ne packet into the (17 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0681131350556"
+ },
+ {
+  "group": "sports",
+  "code": "0197870046563",
+  "name": "Electrolyte",
+  "brand": "H-E-B",
+  "per100": {
+   "kcal": 0,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 0,
+   "fibre": null
+  },
+  "serving": {
+   "q": 340.194,
+   "label": "1 portion (340.194 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0197870046563"
+ },
+ {
+  "group": "sports",
+  "code": "0070970950247",
+  "name": "Goldenberg's peanut chews milk chocolatey",
+  "brand": "Goldenberg’s",
+  "per100": {
+   "kcal": 473.68421052632,
+   "protein": 8.7719298245614,
+   "carbs": 57.8947368421054,
+   "fat": 22.80701754386,
+   "fibre": 3.5087719298246
+  },
+  "serving": {
+   "q": 56,
+   "label": "1 container (56 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0070970950247"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0096619508211",
+  "name": "Kirkland Signature Protein Bar, Chocolate Brownie",
+  "brand": "Kirkland Signature",
+  "per100": {
+   "kcal": 316.666666666667,
+   "protein": 35,
+   "carbs": 28.333333333333336,
+   "fat": 13.333333333333334,
+   "fibre": 10
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 Bar (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0096619508211"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849011582",
+  "name": "Crispy Cookies and Cream",
+  "brand": "Quest",
+  "per100": {
+   "kcal": 288,
+   "protein": 34.6153846153846,
+   "carbs": 44.23,
+   "fat": 11.5384615384615,
+   "fibre": 11.5384615384615
+  },
+  "serving": {
+   "q": 52,
+   "label": "1 bar (52 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849011582"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "6009544949893",
+  "name": "Trust Brownie Bar",
+  "brand": "Usn",
+  "per100": {
+   "kcal": 343,
+   "protein": 25,
+   "carbs": 42,
+   "fat": 11,
+   "fibre": 8.5
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/6009544949893"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849000210",
+  "name": "Quest Protein Bar, White Chocolate Raspberry",
+  "brand": "QUEST",
+  "per100": {
+   "kcal": 300,
+   "protein": 33.3333333333333,
+   "carbs": 15,
+   "fat": 13.3333333333333,
+   "fibre": 21.6666666666667
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 serving (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849000210"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001804843",
+  "name": "Caramel choco",
+  "brand": "Barebells",
+  "per100": {
+   "kcal": 370,
+   "protein": 28,
+   "carbs": 31,
+   "fat": 17,
+   "fibre": 12.727272727272727
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001804843"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4260363489645",
+  "name": "Protein bar extra chocolate crispy coconut",
+  "brand": "Foodspring",
+  "per100": {
+   "kcal": 352,
+   "protein": 28,
+   "carbs": 34,
+   "fat": 14,
+   "fibre": 10
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4260363489645"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4255719311633",
+  "name": "Protein Satisbites Dark Cookie Crumble",
+  "brand": "More",
+  "per100": {
+   "kcal": 378,
+   "protein": 26,
+   "carbs": 36,
+   "fat": 18,
+   "fibre": 8.4
+  },
+  "serving": {
+   "q": 25,
+   "label": "25 gram"
+  },
+  "page": "https://world.openfoodfacts.org/product/4255719311633"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849005956",
+  "name": "Birthday Cake Protein Bar",
+  "brand": "QUEST",
+  "per100": {
+   "kcal": 300,
+   "protein": 33.333333333333336,
+   "carbs": 41.666666666666664,
+   "fat": 6.666666666666667,
+   "fibre": 20
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 portion (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849005956"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "8588007570037",
+  "name": "MoiMüv Protein Bar",
+  "brand": "GymBeam",
+  "per100": {
+   "kcal": 348.333333333333,
+   "protein": 34,
+   "carbs": 34.6666666666667,
+   "fat": 12.1666666666667,
+   "fibre": 5.16666666666667
+  },
+  "serving": {
+   "q": 60,
+   "label": "60 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/8588007570037"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4262410833012",
+  "name": "Crunchy Protein Bar Coconut Caramel",
+  "brand": "Bodylab",
+  "per100": {
+   "kcal": 375,
+   "protein": 28,
+   "carbs": 41,
+   "fat": 16,
+   "fibre": null
+  },
+  "serving": {
+   "q": 65,
+   "label": "65g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4262410833012"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4029679676039",
+  "name": "Banana Chocolate",
+  "brand": "PowerBar",
+  "per100": {
+   "kcal": 354,
+   "protein": 24,
+   "carbs": 33,
+   "fat": 16,
+   "fibre": 15
+  },
+  "serving": {
+   "q": 42,
+   "label": "42.0g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4029679676039"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060925293241",
+  "name": "Complete Nutrition Bar",
+  "brand": "Huel",
+  "per100": {
+   "kcal": 349,
+   "protein": 26,
+   "carbs": 36,
+   "fat": 14,
+   "fibre": 11.8
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060925293241"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060501564505",
+  "name": "Peanut Butter Fudge Plant-Based Protein Bar",
+  "brand": "MISFITS",
+  "per100": {
+   "kcal": 360,
+   "protein": 28,
+   "carbs": 38,
+   "fat": 15,
+   "fibre": 9.8
+  },
+  "serving": {
+   "q": 50,
+   "label": "50g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060501564505"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4262410831568",
+  "name": "Deluxe Protein Bar Peanut",
+  "brand": "BodyLab",
+  "per100": {
+   "kcal": 371,
+   "protein": 22,
+   "carbs": 34,
+   "fat": 19,
+   "fibre": 12
+  },
+  "serving": {
+   "q": 50,
+   "label": "50 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4262410831568"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060811385128",
+  "name": "Grenade Oreo Protein Bite",
+  "brand": "Grenade",
+  "per100": {
+   "kcal": 389,
+   "protein": 35,
+   "carbs": 34,
+   "fat": 17,
+   "fibre": 2
+  },
+  "serving": {
+   "q": 100,
+   "label": "1 portion (100 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060811385128"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060811383254",
+  "name": "Grenade High Protein, Low Sugar",
+  "brand": "Grenade",
+  "per100": {
+   "kcal": 388.33,
+   "protein": 35,
+   "carbs": 34,
+   "fat": 17,
+   "fibre": 2
+  },
+  "serving": {
+   "q": 60,
+   "label": "1 bar (60 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060811383254"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "6430077257849",
+  "name": "Protein bar crispy choco orange",
+  "brand": "Hart Sport",
+  "per100": {
+   "kcal": 375,
+   "protein": 32,
+   "carbs": 42,
+   "fat": 15,
+   "fibre": 0.8
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/6430077257849"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060221203753",
+  "name": "Peanut butter protein bar",
+  "brand": "GRENADE",
+  "per100": {
+   "kcal": 357,
+   "protein": 35,
+   "carbs": 33,
+   "fat": 14,
+   "fibre": 4.1
+  },
+  "serving": {
+   "q": 60,
+   "label": "60 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060221203753"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4029679676077",
+  "name": "Powerbar sel-amande-caramel",
+  "brand": "PowerBar",
+  "per100": {
+   "kcal": 370,
+   "protein": 24,
+   "carbs": 34,
+   "fat": 18,
+   "fibre": 14
+  },
+  "serving": {
+   "q": 42,
+   "label": "42 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4029679676077"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4056489884927",
+  "name": "Creamy Protein Bar Caramel Fudge Brownie",
+  "brand": "Glow Snack",
+  "per100": {
+   "kcal": 380,
+   "protein": 32.8,
+   "carbs": 33.4,
+   "fat": 16.4,
+   "fibre": 5.2
+  },
+  "serving": {
+   "q": 40,
+   "label": "1 bar (40 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/4056489884927"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001801071",
+  "name": "White chocolate almond",
+  "brand": "Barebells",
+  "per100": {
+   "kcal": 363.636363636364,
+   "protein": 36.3636363636364,
+   "carbs": 29.0909090909091,
+   "fat": 14.7272727272727,
+   "fibre": 6.90909090909091
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001801071"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5391532120188",
+  "name": "Chocolate Peanut & Caramel Flavour Vitamin & Protein Bar",
+  "brand": "FULFIL",
+  "per100": {
+   "kcal": 389.090909090909,
+   "protein": 35.272727272727266,
+   "carbs": 35.81818181818182,
+   "fat": 16.000000000000004,
+   "fibre": 6.909090909090909
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5391532120188"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5055950610927",
+  "name": "Macro Munch Birthday Cake Protein Bar",
+  "brand": "Bulk",
+  "per100": {
+   "kcal": 362,
+   "protein": 32,
+   "carbs": 34,
+   "fat": 13,
+   "fibre": 11
+  },
+  "serving": {
+   "q": 62,
+   "label": "62 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5055950610927"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "8000500458006",
+  "name": "Chocolate Salted Caramel Protein & Vitamin Bar",
+  "brand": "FULFIL",
+  "per100": {
+   "kcal": 349,
+   "protein": 36,
+   "carbs": 31,
+   "fat": 12,
+   "fibre": 6.2
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/8000500458006"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4260363489614",
+  "name": "Protein bar",
+  "brand": "Foodspring",
+  "per100": {
+   "kcal": 383,
+   "protein": 32,
+   "carbs": 35,
+   "fat": 17,
+   "fibre": 3.7
+  },
+  "serving": {
+   "q": 65,
+   "label": "65 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4260363489614"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "8007640864001",
+  "name": "Barrita con proteínas",
+  "brand": "Enervit",
+  "per100": {
+   "kcal": 376,
+   "protein": 33,
+   "carbs": 37,
+   "fat": 16.5,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/8007640864001"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4311596691975",
+  "name": "Active protein bar schoko erdnussbutter",
+  "brand": "Max Balance",
+  "per100": {
+   "kcal": 373,
+   "protein": 40.3,
+   "carbs": 29.4,
+   "fat": 14.5,
+   "fibre": 3
+  },
+  "serving": {
+   "q": 50,
+   "label": "50 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4311596691975"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "9359054001152",
+  "name": "Pistachio Cheesecake Protein Bar",
+  "brand": "Musclenation Papi",
+  "per100": {
+   "kcal": 360,
+   "protein": 24,
+   "carbs": 45,
+   "fat": 11.8,
+   "fibre": 12.6
+  },
+  "serving": {
+   "q": 50,
+   "label": "1 bar (50 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/9359054001152"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4260701924944",
+  "name": "Protein bar",
+  "brand": "Foodspring",
+  "per100": {
+   "kcal": 368,
+   "protein": 28,
+   "carbs": 32,
+   "fat": 17,
+   "fibre": 10
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/4260701924944"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7640151712969",
+  "name": "Protein Bar Strawberry",
+  "brand": "Chiefs",
+  "per100": {
+   "kcal": 363.636363636364,
+   "protein": 37,
+   "carbs": 30,
+   "fat": 14,
+   "fibre": 6.2
+  },
+  "serving": {
+   "q": 55,
+   "label": "1 serving (55 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/7640151712969"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4250031354917",
+  "name": "Banana Toffee Protein Bar",
+  "brand": "All Stars",
+  "per100": {
+   "kcal": 344,
+   "protein": 22,
+   "carbs": 34,
+   "fat": 15,
+   "fibre": 13
+  },
+  "serving": {
+   "q": 50,
+   "label": "50 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4250031354917"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001808766",
+  "name": "Kladdkaka Soft Protein Bar",
+  "brand": "Barebells",
+  "per100": {
+   "kcal": 350,
+   "protein": 29,
+   "carbs": 32,
+   "fat": 14,
+   "fibre": 12
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001808766"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849005994",
+  "name": "Protein Cookie Chocolate Chip",
+  "brand": "Quest",
+  "per100": {
+   "kcal": 407,
+   "protein": 25.4237288135593,
+   "carbs": 32.2,
+   "fat": 28.8135593220339,
+   "fibre": 15.2542372881356
+  },
+  "serving": {
+   "q": 59,
+   "label": "1 cookie (59 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849005994"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060961650367",
+  "name": "Choco Chip Cookie",
+  "brand": "Born Winner",
+  "per100": {
+   "kcal": 351.764705882353,
+   "protein": 36,
+   "carbs": 36,
+   "fat": 13,
+   "fibre": 0.5
+  },
+  "serving": {
+   "q": 85,
+   "label": "85 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060961650367"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5060326274962",
+  "name": "EvoBars Protein Bars",
+  "brand": "HSN",
+  "per100": {
+   "kcal": 376,
+   "protein": 31,
+   "carbs": 38,
+   "fat": 16,
+   "fibre": null
+  },
+  "serving": {
+   "q": 60,
+   "label": "60g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5060326274962"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001803037",
+  "name": "Xmas Fudge",
+  "brand": "Barebells",
+  "per100": {
+   "kcal": 379,
+   "protein": 36,
+   "carbs": 33,
+   "fat": 15,
+   "fibre": 5.4
+  },
+  "serving": {
+   "q": 55,
+   "label": "55g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001803037"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001803020",
+  "name": "Blueberry Cake",
+  "brand": "Barebells",
+  "per100": {
+   "kcal": 373,
+   "protein": 36,
+   "carbs": 32,
+   "fat": 15,
+   "fibre": 4.3
+  },
+  "serving": {
+   "q": 55,
+   "label": "55g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001803020"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849012695",
+  "name": "Mini choc chip cookie",
+  "brand": "Quest",
+  "per100": {
+   "kcal": 348,
+   "protein": 34.8,
+   "carbs": 17.400000000000002,
+   "fat": 15.2,
+   "fibre": 21.7
+  },
+  "serving": {
+   "q": 23,
+   "label": "23g"
+  },
+  "page": "https://world.openfoodfacts.org/product/0888849012695"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "7340001805697",
+  "name": "Soft Protein Bar - Lemon Cheesecake",
+  "brand": "Barbells",
+  "per100": {
+   "kcal": 367.272727272727,
+   "protein": 29.0909090909091,
+   "carbs": 32.7272727272727,
+   "fat": 16.3636363636364,
+   "fibre": 9.81818181818182
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/7340001805697"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "0888849008889",
+  "name": "Quest Protein Bar, Chocolate Chip Cookie Dough",
+  "brand": "Quest",
+  "per100": {
+   "kcal": 333.33333333333,
+   "protein": 35,
+   "carbs": 35,
+   "fat": 15,
+   "fibre": null
+  },
+  "serving": null,
+  "page": "https://world.openfoodfacts.org/product/0888849008889"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4255719312326",
+  "name": "Witte chocolade aardbeien crème proteïne reep",
+  "brand": "More",
+  "per100": {
+   "kcal": 386,
+   "protein": 30,
+   "carbs": 34,
+   "fat": 18,
+   "fibre": 6
+  },
+  "serving": {
+   "q": 50,
+   "label": "1 serving (50 g)"
+  },
+  "page": "https://world.openfoodfacts.org/product/4255719312326"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "5999100025684",
+  "name": "Salted Caramel Protein Bar",
+  "brand": "Scitec Nutrition",
+  "per100": {
+   "kcal": 361,
+   "protein": 28,
+   "carbs": 33,
+   "fat": 16,
+   "fibre": 7.1
+  },
+  "serving": {
+   "q": 50,
+   "label": "50.0 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/5999100025684"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "4029679676060",
+  "name": "Protein + vegan Salty Almond Caramel Flavour",
+  "brand": "Powerbar",
+  "per100": {
+   "kcal": 370,
+   "protein": 24,
+   "carbs": 34,
+   "fat": 18,
+   "fibre": 14
+  },
+  "serving": {
+   "q": 42,
+   "label": "42g"
+  },
+  "page": "https://world.openfoodfacts.org/product/4029679676060"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "9120017926900",
+  "name": "Protein Bar Nuss-Nougat",
+  "brand": "Sportnahrung.de",
+  "per100": {
+   "kcal": 352,
+   "protein": 29.6,
+   "carbs": 38,
+   "fat": 13,
+   "fibre": 5
+  },
+  "serving": {
+   "q": 60,
+   "label": "60g"
+  },
+  "page": "https://world.openfoodfacts.org/product/9120017926900"
+ },
+ {
+  "group": "sweetened bars",
+  "code": "8719881998611",
+  "name": "CORE PROTEIN BAR cookies cream",
+  "brand": "XXL Nutrition",
+  "per100": {
+   "kcal": 376.36,
+   "protein": 34,
+   "carbs": 32,
+   "fat": 16,
+   "fibre": 6.1
+  },
+  "serving": {
+   "q": 55,
+   "label": "55 g"
+  },
+  "page": "https://world.openfoodfacts.org/product/8719881998611"
+ }
+]
