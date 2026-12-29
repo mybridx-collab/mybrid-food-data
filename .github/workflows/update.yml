@@ -5,7 +5,7 @@ name: Update food packs
 on:
   schedule: [{ cron: '17 3 * * 1' }]
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, issues: write }
 concurrency: update
 jobs:
   update:
@@ -13,7 +13,9 @@ jobs:
     if: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}' }
+    # one failed week is not reported as a failed run: what is online stays, and streak.sh raises it only when it happens twice running
+    continue-on-error: true
+    env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,7 +56,9 @@ jobs:
           mkdir -p reports && cp packs/manifest.json packs/coverage.json packs/app/app.json reports/ && (cp packs/usda.json reports/ || true)
           git config user.name food-packs && git config user.email food-packs@users.noreply.github.com
           git add reports && (git diff --cached --quiet || git commit -m "Food packs $(date -u +%F)") && git push
-      # a country whose new list failed its check was published with last week's; the run still ends as failed, so GitHub emails the owner
+      # a country whose new list failed its check was published with last week's; that counts as a failed week
       - run: |
           node -e 'const h=JSON.parse(require("fs").readFileSync("packs/manifest.json")).held;if(h){console.error("Last week kept for: "+h.join("; "));process.exit(1)}'
           if [ -s /tmp/held ]; then echo "Last version kept for: $(cat /tmp/held)" >&2; exit 1; fi
+      - if: ${{ always() }}
+        run: sh streak.sh food ${{ job.status }}

@@ -1,5 +1,5 @@
 # The race list: checked, then published by itself. It runs when the weekly research writes races/candidates.json, and once a week in case that was missed.
-# A list that fails its checks is never published: what phones have stays, and GitHub emails the owner. Foods have a job of their own (update.yml).
+# A list that fails its checks is never published: what phones have stays. One failure is left alone; two running are raised as an issue (streak.sh). Foods have a job of their own (update.yml).
 name: Update races
 on:
   push: { branches: [main], paths: ['races/candidates.json'] }
@@ -12,6 +12,7 @@ jobs:
     if: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    continue-on-error: true
     env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ vars.CLOUDFLARE_ACCOUNT_ID }}', GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +21,7 @@ jobs:
       - run: sh site.sh && node races/test.js
       # no research yet: what is published is published again as it is, which also puts the site up the first time
       - run: '[ -f races/candidates.json ] || cp races/published.json races/candidates.json'
-      # a list that fails stops the run here: nothing below happens, and GitHub emails the owner
+      # a list that fails stops the run here: nothing below is published
       - shell: bash
         run: node races/check.js races/candidates.json races/published.json /tmp/next.json | tee /tmp/report.txt
       - run: |
@@ -38,3 +39,5 @@ jobs:
             T="Races held back: $(grep '^  flagged:' /tmp/report.txt | md5sum | cut -c1-8)"
             gh issue list --state all --search "\"$T\" in:title" --json number --jq length | grep -qx 0 && gh issue create --title "$T" --body "$(printf 'Published as usual, without these. Each needs a confirmed date or a source before it can go out.\n\n'; grep '^  flagged:' /tmp/report.txt)" || true
           fi
+      - if: ${{ always() }}
+        run: sh streak.sh races ${{ job.status }}
