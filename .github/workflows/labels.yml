@@ -1,6 +1,6 @@
 # Run by hand: fetches the label photographs of the products listed in sample.json, to be read against their stored figures. Kept on a branch called "labels".
 name: Label photographs
-on: { workflow_dispatch: { inputs: { fields: { type: boolean, default: false, description: 'what Open Food Facts records about sample-codes.json, instead of photographs' }, both: { type: boolean, default: false, description: 'draw the sample from the barcodes in both-codes.json first' } } } }
+on: { workflow_dispatch: { inputs: { fields: { type: boolean, default: false, description: 'what Open Food Facts records about sample-codes.json, instead of photographs' }, both: { type: boolean, default: false, description: 'draw the sample from the barcodes in both-codes.json first' }, pairs: { type: boolean, default: false, description: 'the stored figures of every product in both-codes.json, without photographs' } } } }
 permissions: { contents: write }
 jobs:
   labels:
@@ -17,12 +17,19 @@ jobs:
           curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/fields.js - --gz --codes sample-codes.json --out f/fields.json || [ -s f/fields.json ]
           cp README.md f/ && cd f && git init -q -b fields && git config user.name food-packs && git config user.email food-packs@users.noreply.github.com && git add -A && git commit -qm Fields
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fields
+      - if: inputs.pairs
+        shell: bash
+        run: |
+          set -o pipefail; mkdir -p pr
+          curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/basket.js - --gz --n 200000 --codes both-codes.json --out pr/pairs.json
+          gzip -9 pr/pairs.json; cp README.md pr/ && cd pr && git init -q -b pairs && git config user.name food-packs && git config user.email food-packs@users.noreply.github.com && git add -A && git commit -qm Pairs
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pairs
       - if: inputs.both
         shell: bash
         run: |
           set -o pipefail
           curl -fsSL --retry 5 -A 'Mybrid-food-packs/1.0' https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz | node bench/basket.js - --gz --n 150 --codes both-codes.json --out sample.json
-      - if: ${{ !inputs.fields }}
+      - if: ${{ !inputs.fields && !inputs.pairs }}
         run: |
           sudo apt-get install -yqq imagemagick > /dev/null && node bench/labels.js sample.json out/labels --each ${{ inputs.both && 150 || 40 }}
           mogrify -auto-orient -strip -resize '900x900>' -quality 72 out/labels/*.jpg
