@@ -4,11 +4,13 @@
    The whole file rather than its daily changes: those leave out deleted products, and one weekly read is simpler than keeping fourteen days in step.
    Each pack must pass the same guard as build.js against the last one or the old pack stays. */
 'use strict';
-var fs = require('fs'), path = require('path'), zlib = require('zlib'), rl = require('readline'), crypto = require('crypto'), L = require('./lib.js'), S = require('./off.js'), B = require('./pack.js'), U = require('./usual.js'), H = require('./shard.js');
+var fs = require('fs'), path = require('path'), zlib = require('zlib'), rl = require('readline'), crypto = require('crypto'), L = require('./lib.js'), S = require('./off.js'), B = require('./pack.js'), U = require('./usual.js'), H = require('./shard.js'), T = require('./sport.js');
 var CREDIT = 'Contains information from Open Food Facts, which is made available here under the Open Database License (ODbL).';
 var MARKETS = ['gb', 'ie', 'us', 'ca', 'au', 'nz', 'fr', 'de', 'es', 'it', 'nl', 'be', 'at', 'pt', 'se', 'dk', 'fi', 'pl'];
 async function read(input, o) {
   var want = {}, st = {}, keep = {}, lines = 0, broken = 0; o.markets.forEach(function (m) { want[m] = 1; keep[m] = []; st[m] = { products: 0, usable: 0, refused: {}, scans: 0, scansUsable: 0, fibre: 0, serving: 0, since2024: 0 }; });
+  /* gels, chews, drink mixes and recovery products, wherever they are sold: too seldom scanned to reach a country's list */
+  keep.sport = [];
   var tags = Object.keys(S.OFF_MARKET).filter(function (t) { return want[S.OFF_MARKET[t]]; });
   var order = function (a, b) { return b[1].pop - a[1].pop || (a[1].updated < b[1].updated ? 1 : -1); };
   /* every product with a barcode and figures that hold, whatever its country, in small files (shard.js): any scan is one
@@ -24,6 +26,7 @@ async function read(input, o) {
     if (!shard && !tags.some(function (t) { return line.indexOf('"' + t + '"') >= 0; })) continue;
     var x; try { var raw = JSON.parse(line); x = S.offRow(raw); x.src = raw; } catch (e) { broken++; continue; }
     var J = x.src, r = x.rec, c = L.check(r, x.extra), bad = c.bad.slice(); if (!r.gtin) bad.push('no-barcode'); all++;
+    if (!bad.length && T.sporty(r)) keep.sport.push(['sport', r]);
     if (!bad.length) {
       x.cats.forEach(function (c) { var l = kinds.get(c), n = (seen.get(c) || 0) + 1; seen.set(c, n); if (!l) kinds.set(c, l = []); if (l.length < 400) l.push(r.per100); else { var at = (n * 2654435761 >>> 0) % n; if (at < 400) l[at] = r.per100; } });
       if (o.know && U.odd(r.per100, x.cats, o.know).length) { r.note = (r.note ? r.note + ' ' : '') + 'unusual'; oddN++; }
@@ -34,7 +37,7 @@ async function read(input, o) {
       keep[m].push([m, r]); if (keep[m].length > 3 * o.size) keep[m] = keep[m].sort(order).slice(0, o.size);
     });
   }
-  o.markets.forEach(function (m) { keep[m] = B.dedupe(keep[m].sort(order).slice(0, o.size).map(function (k) { return k[1]; })).rows.sort(function (a, b) { return b.pop - a.pop; }); });
+  o.markets.concat('sport').forEach(function (m) { keep[m] = B.dedupe(keep[m].sort(order).slice(0, o.size).map(function (k) { return k[1]; })).rows.sort(function (a, b) { return b.pop - a.pop; }); });
   return { lines: lines, broken: broken, stats: st, keep: keep, shard: shard, all: all, usable: allOk, why: why, know: U.learn(kinds), odd: oddN };
 }
 async function main() {
