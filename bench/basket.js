@@ -26,7 +26,7 @@ function photo(p) {
 }
 /* with a list of barcodes, one group only: the products on that list that pass the checks and have a label photograph, to read one source against another */
 async function run(input, n, codes) {
-  if (codes) { var CS = {}; codes.forEach(function (c) { CS[L.gtin(c)] = 1; }); G = { 'In both sources': function (x) { return x.ok && x.photo && CS[x.r.gtin] === 1; } }; }
+  if (codes) { var CS = {}; codes.forEach(function (c) { var g = L.gtin(c); if (g) CS[g] = 1; }); G = { 'In both sources': function (x) { return !!(x.ok && x.photo && x.r.gtin && CS[x.r.gtin] === 1); } }; }
   var sd = 20261227, rnd = function () { sd = (sd * 1103515245 + 12345) % 2147483648; return sd / 2147483648; }, out = {}; Object.keys(G).forEach(function (k) { out[k] = { of: 0, usable: 0, why: {}, pick: [] }; });
   for await (var line of rl.createInterface({ input: input, crlfDelay: Infinity })) {
     var p; try { p = JSON.parse(line); } catch (e) { continue; }
