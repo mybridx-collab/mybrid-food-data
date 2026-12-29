@@ -1,4 +1,4 @@
-/* The product files the app carries:  node dev/food/apppacks.js PACKS_DIR [--size 12000] [--big 20000] [--world 8000] [--out DIR]
+/* The product files the app carries:  node dev/food/apppacks.js PACKS_DIR [--size 12000] [--big 20000] [--world 8000] [--sport 8000] [--out DIR]
    PACKS_DIR is what update.js wrote (the "measured" branch of the public repository, or a weekly run). Writes www/packs/<country>.json with the products
    scanned most there, and world.json with the best known of every country for when a customer's own has no answer. Only Open Food Facts' products go in, in files of
    their own, so its licence covers these files and nothing else in the app. app.json lists them, with what a download is checked against. */
@@ -21,7 +21,7 @@ if (require.main === module) {
   var write = function (k, foods) { var j = JSON.stringify({ market: k, made: man.made.slice(0, 10), licence: man.licence, credit: man.credit, foods: foods.map(function (a) { return slim(a, k === 'sport'); }) }); fs.writeFileSync(path.join(out, k + '.json'), j); app.packs[k] = { products: foods.length, bytes: Buffer.byteLength(j), sha256: require('crypto').createHash('sha256').update(j).digest('hex') }; console.log(k, foods.length, Math.round(j.length / 1024) + ' KB', Math.round(require('zlib').gzipSync(j).length / 1024) + ' KB compressed'); };
   Object.keys(man.packs).forEach(function (k) { var f = JSON.parse(fs.readFileSync(path.join(dir, man.packs[k].file), 'utf8')).foods;
     /* sold in any country, so each keeps where; one called only "Energy gel" with no maker is no use to anybody searching */
-    if (k === 'sport') return write(k, thin(f.filter(function (x) { return x[2] || x[1].split(' ').length > 3; }), 4000));
+    if (k === 'sport') return write(k, thin(f.filter(function (x) { return x[2] || x[1].split(' ').length > 3; }), opt('sport', 8000)));
     f.forEach(function (x) { var o = by[x[3]]; if (!o || (x[14] || 0) > (o[14] || 0)) by[x[3]] = x; }); write(k, thin(f, BIG.indexOf(k) >= 0 ? opt('big', 20000) : opt('size', 12000))); });
   write('world', thin(Object.keys(by).map(function (c) { return by[c]; }).sort(function (x, y) { return (y[14] || 0) - (x[14] || 0) || (x[3] < y[3] ? -1 : 1); }), opt('world', 8000)));
   fs.writeFileSync(path.join(out, 'app.json'), JSON.stringify(app));
