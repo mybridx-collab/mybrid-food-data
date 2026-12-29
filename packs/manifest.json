@@ -1,0 +1,149 @@
+{
+ "made": "2026-12-29T13:13:58.505Z",
+ "licence": "ODbL 1.0",
+ "credit": "Contains information from Open Food Facts, which is made available here under the Open Database License (ODbL).",
+ "source": "https://world.openfoodfacts.org",
+ "packs": {
+  "gb": {
+   "file": "off-gb.json",
+   "products": 20000,
+   "bytes": 2490355,
+   "gzip": 822885,
+   "sha256": "8bbc297567af509a68320974ce83be7892fabcdde6487fcb9bfc281372689a95"
+  },
+  "ie": {
+   "file": "off-ie.json",
+   "products": 19999,
+   "bytes": 2316655,
+   "gzip": 770202,
+   "sha256": "4472bee098ee97b9ec9ee35146ab5eadee91a1b79414ccbf59ef4c5efb3575ef"
+  },
+  "us": {
+   "file": "off-us.json",
+   "products": 19994,
+   "bytes": 2666274,
+   "gzip": 874717,
+   "sha256": "411bdcd956d215424f454c800da5af7577c4da2aa098c0773d5f551d1f294410"
+  },
+  "ca": {
+   "file": "off-ca.json",
+   "products": 19996,
+   "bytes": 2598463,
+   "gzip": 803131,
+   "sha256": "711cc875824524e29664b9de49e24b1b1ac4a7b2edb109b1c6b76fa58ce03c2f"
+  },
+  "au": {
+   "file": "off-au.json",
+   "products": 20000,
+   "bytes": 2474119,
+   "gzip": 790432,
+   "sha256": "454b1219288e680c80b75b5fa417c372367dc6643f3ff388047a64f56b9b41b4"
+  },
+  "nz": {
+   "file": "off-nz.json",
+   "products": 12097,
+   "bytes": 1543948,
+   "gzip": 482908,
+   "sha256": "e2a38a495481166bd36d76583132ef846c55910b38d2084efceb8f22a2976ba4"
+  },
+  "fr": {
+   "file": "off-fr.json",
+   "products": 20000,
+   "bytes": 2487346,
+   "gzip": 861918,
+   "sha256": "9d3ae2c9c92737c534ac37f662196897b28b71a07a0cee66c6064429c031e36c"
+  },
+  "de": {
+   "file": "off-de.json",
+   "products": 20000,
+   "bytes": 2380370,
+   "gzip": 827782,
+   "sha256": "6074020de43565ee8159a793682f6e52a05cf5dfc4b8e5ac07e9c704df68493a"
+  },
+  "es": {
+   "file": "off-es.json",
+   "products": 20000,
+   "bytes": 2358788,
+   "gzip": 774705,
+   "sha256": "58fd71d1881c0d1549421ed2e1cc8580b9a3e3bf73949c97c608a3dc756603bd"
+  },
+  "it": {
+   "file": "off-it.json",
+   "products": 20000,
+   "bytes": 2314296,
+   "gzip": 743454,
+   "sha256": "de73cd1a5742c026811f38384156632c72430154ece80172dcc6658ab50984a2"
+  },
+  "nl": {
+   "file": "off-nl.json",
+   "products": 20000,
+   "bytes": 2335908,
+   "gzip": 762924,
+   "sha256": "e2196fa09d246111065570bd0adb9ef9960794fbfd685f89d2d755c7a057a0bc"
+  },
+  "be": {
+   "file": "off-be.json",
+   "products": 20000,
+   "bytes": 2295093,
+   "gzip": 754010,
+   "sha256": "2c39cd8fc09f3d24e740d308a7f16b6d0014e898f2722d6d9cafde7153d49337"
+  },
+  "at": {
+   "file": "off-at.json",
+   "products": 17336,
+   "bytes": 1994600,
+   "gzip": 651514,
+   "sha256": "70a5fc780c7e03dbd3f852d31e09ae73a4c1f472bf4f0607dc35ac4d7826b9ee"
+  },
+  "pt": {
+   "file": "off-pt.json",
+   "products": 14492,
+   "bytes": 1686003,
+   "gzip": 514854,
+   "sha256": "03513ae3f599d82b84326a6196856dfeee090bea5a4dc7e31ea9545deffaf975"
+  },
+  "se": {
+   "file": "off-se.json",
+   "products": 20000,
+   "bytes": 2244128,
+   "gzip": 727619,
+   "sha256": "b6aff1b302a99e3768cb003fee43a1effa74eeafbd87d6dca7ddb4f7ddc9af04"
+  },
+  "dk": {
+   "file": "off-dk.json",
+   "products": 18623,
+   "bytes": 2082724,
+   "gzip": 655566,
+   "sha256": "102b541a54345be446a42d06a0a8504bb6ba5c38f71d7bb82e798125024793d6"
+  },
+  "fi": {
+   "file": "off-fi.json",
+   "products": 18770,
+   "bytes": 2128410,
+   "gzip": 688981,
+   "sha256": "457f00da1d1fb54ec2145e21184de057037e7a420b30254a8d1bc1d613689979"
+  },
+  "pl": {
+   "file": "off-pl.json",
+   "products": 20000,
+   "bytes": 2346413,
+   "gzip": 782330,
+   "sha256": "81575c4ed276339ecba46c10a4a96d8a7fc639b656735b2aa114eeebfde0eaab"
+  },
+  "sport": {
+   "file": "off-sport.json",
+   "products": 6417,
+   "bytes": 783215,
+   "gzip": 201357,
+   "sha256": "a4004e934355c01878df278991ce0493e0d6f1fd73cec8193a74614966a28216"
+  }
+ },
+ "codes": {
+  "products": 2807654,
+  "files": 10000,
+  "bytes": 129116635,
+  "largest": 84225
+ },
+ "kinds": 5786,
+ "unusual": 0
+}

@@ -1,0 +1,474 @@
+{
+ "currency EUR": {
+  "products": 103015,
+  "usable": 69658
+ },
+ "country FR": {
+  "products": 81485,
+  "usable": 54308
+ },
+ "country IT": {
+  "products": 1442,
+  "usable": 1152
+ },
+ "country DE": {
+  "products": 12600,
+  "usable": 9586
+ },
+ "currency CHF": {
+  "products": 872,
+  "usable": 684
+ },
+ "country CH": {
+  "products": 792,
+  "usable": 623
+ },
+ "country AT": {
+  "products": 767,
+  "usable": 536
+ },
+ "country US": {
+  "products": 30960,
+  "usable": 19727
+ },
+ "currency USD": {
+  "products": 31017,
+  "usable": 19768
+ },
+ "currency NOK": {
+  "products": 9145,
+  "usable": 6867
+ },
+ "country NO": {
+  "products": 9146,
+  "usable": 6867
+ },
+ "currency PLN": {
+  "products": 1940,
+  "usable": 1113
+ },
+ "country PL": {
+  "products": 1919,
+  "usable": 1110
+ },
+ "country GR": {
+  "products": 78,
+  "usable": 60
+ },
+ "country CA": {
+  "products": 775,
+  "usable": 457
+ },
+ "currency CAD": {
+  "products": 776,
+  "usable": 455
+ },
+ "country HR": {
+  "products": 917,
+  "usable": 483
+ },
+ "country NL": {
+  "products": 481,
+  "usable": 352
+ },
+ "country BE": {
+  "products": 1371,
+  "usable": 901
+ },
+ "currency GBP": {
+  "products": 1550,
+  "usable": 1307
+ },
+ "country GB": {
+  "products": 1590,
+  "usable": 1343
+ },
+ "shop Tesco": {
+  "products": 25,
+  "usable": 21
+ },
+ "shop Asda": {
+  "products": 50,
+  "usable": 44
+ },
+ "currency None": {
+  "products": 166,
+  "usable": 146
+ },
+ "country DK": {
+  "products": 1388,
+  "usable": 989
+ },
+ "shop Morrisons": {
+  "products": 98,
+  "usable": 74
+ },
+ "country ES": {
+  "products": 1114,
+  "usable": 828
+ },
+ "country SE": {
+  "products": 3289,
+  "usable": 2128
+ },
+ "currency SEK": {
+  "products": 3327,
+  "usable": 2131
+ },
+ "country MC": {
+  "products": 74,
+  "usable": 68
+ },
+ "country IN": {
+  "products": 464,
+  "usable": 278
+ },
+ "currency INR": {
+  "products": 486,
+  "usable": 284
+ },
+ "country None": {
+  "products": 1403,
+  "usable": 859
+ },
+ "country RO": {
+  "products": 80,
+  "usable": 63
+ },
+ "currency RON": {
+  "products": 78,
+  "usable": 62
+ },
+ "country PT": {
+  "products": 369,
+  "usable": 303
+ },
+ "country DZ": {
+  "products": 21,
+  "usable": 8
+ },
+ "currency ADP": {
+  "products": 57,
+  "usable": 43
+ },
+ "currency MAD": {
+  "products": 106,
+  "usable": 69
+ },
+ "country MA": {
+  "products": 100,
+  "usable": 68
+ },
+ "country AU": {
+  "products": 112,
+  "usable": 79
+ },
+ "country BG": {
+  "products": 255,
+  "usable": 157
+ },
+ "country UA": {
+  "products": 315,
+  "usable": 155
+ },
+ "currency UAH": {
+  "products": 313,
+  "usable": 153
+ },
+ "shop Lidl": {
+  "products": 496,
+  "usable": 436
+ },
+ "country IL": {
+  "products": 313,
+  "usable": 171
+ },
+ "currency ARS": {
+  "products": 55,
+  "usable": 22
+ },
+ "country AR": {
+  "products": 54,
+  "usable": 22
+ },
+ "currency CZK": {
+  "products": 493,
+  "usable": 268
+ },
+ "country CZ": {
+  "products": 493,
+  "usable": 268
+ },
+ "currency AUD": {
+  "products": 107,
+  "usable": 74
+ },
+ "shop Sainsbury's Local": {
+  "products": 51,
+  "usable": 45
+ },
+ "currency DZD": {
+  "products": 21,
+  "usable": 9
+ },
+ "shop Sainsbury's": {
+  "products": 123,
+  "usable": 111
+ },
+ "country EE": {
+  "products": 284,
+  "usable": 136
+ },
+ "shop Tesco Extra": {
+  "products": 86,
+  "usable": 73
+ },
+ "country LT": {
+  "products": 274,
+  "usable": 100
+ },
+ "shop Tesco Express": {
+  "products": 223,
+  "usable": 205
+ },
+ "currency DKK": {
+  "products": 1388,
+  "usable": 989
+ },
+ "shop WHSmith": {
+  "products": 22,
+  "usable": 19
+ },
+ "shop World Duty Free": {
+  "products": 39,
+  "usable": 26
+ },
+ "currency JPY": {
+  "products": 624,
+  "usable": 157
+ },
+ "country JP": {
+  "products": 627,
+  "usable": 159
+ },
+ "country HU": {
+  "products": 38,
+  "usable": 23
+ },
+ "currency HUF": {
+  "products": 37,
+  "usable": 23
+ },
+ "country MX": {
+  "products": 275,
+  "usable": 223
+ },
+ "currency MXN": {
+  "products": 277,
+  "usable": 224
+ },
+ "currency RSD": {
+  "products": 22,
+  "usable": 17
+ },
+ "country RS": {
+  "products": 23,
+  "usable": 18
+ },
+ "country IE": {
+  "products": 56,
+  "usable": 38
+ },
+ "country TW": {
+  "products": 230,
+  "usable": 145
+ },
+ "currency TWD": {
+  "products": 230,
+  "usable": 145
+ },
+ "currency RUB": {
+  "products": 504,
+  "usable": 198
+ },
+ "country RU": {
+  "products": 506,
+  "usable": 199
+ },
+ "country PH": {
+  "products": 25,
+  "usable": 15
+ },
+ "currency PHP": {
+  "products": 22,
+  "usable": 14
+ },
+ "currency KZT": {
+  "products": 429,
+  "usable": 90
+ },
+ "country KZ": {
+  "products": 429,
+  "usable": 90
+ },
+ "country MY": {
+  "products": 131,
+  "usable": 56
+ },
+ "shop Co-op Food": {
+  "products": 37,
+  "usable": 31
+ },
+ "country FI": {
+  "products": 1257,
+  "usable": 875
+ },
+ "country CN": {
+  "products": 23,
+  "usable": 14
+ },
+ "currency MYR": {
+  "products": 129,
+  "usable": 54
+ },
+ "currency IDR": {
+  "products": 23,
+  "usable": 8
+ },
+ "country ID": {
+  "products": 24,
+  "usable": 8
+ },
+ "currency BDT": {
+  "products": 44,
+  "usable": 13
+ },
+ "country BD": {
+  "products": 44,
+  "usable": 13
+ },
+ "country TN": {
+  "products": 54,
+  "usable": 18
+ },
+ "currency TND": {
+  "products": 47,
+  "usable": 18
+ },
+ "currency SGD": {
+  "products": 665,
+  "usable": 259
+ },
+ "country SG": {
+  "products": 636,
+  "usable": 255
+ },
+ "currency TRY": {
+  "products": 31,
+  "usable": 24
+ },
+ "country TR": {
+  "products": 31,
+  "usable": 24
+ },
+ "country BR": {
+  "products": 94,
+  "usable": 40
+ },
+ "currency BRL": {
+  "products": 92,
+  "usable": 40
+ },
+ "country LV": {
+  "products": 328,
+  "usable": 148
+ },
+ "currency XPF": {
+  "products": 43,
+  "usable": 38
+ },
+ "currency ILS": {
+  "products": 316,
+  "usable": 171
+ },
+ "shop The Co-operative Food": {
+  "products": 51,
+  "usable": 47
+ },
+ "country CO": {
+  "products": 21,
+  "usable": 7
+ },
+ "currency COP": {
+  "products": 20,
+  "usable": 6
+ },
+ "shop Iceland": {
+  "products": 42,
+  "usable": 35
+ },
+ "country AL": {
+  "products": 43,
+  "usable": 28
+ },
+ "currency ALL": {
+  "products": 41,
+  "usable": 27
+ },
+ "country LA": {
+  "products": 32,
+  "usable": 11
+ },
+ "currency LAK": {
+  "products": 32,
+  "usable": 11
+ },
+ "country CY": {
+  "products": 266,
+  "usable": 182
+ },
+ "shop Marks & Spencer": {
+  "products": 49,
+  "usable": 43
+ },
+ "currency KHR": {
+  "products": 482,
+  "usable": 220
+ },
+ "country KH": {
+  "products": 489,
+  "usable": 223
+ },
+ "shop Aldi": {
+  "products": 85,
+  "usable": 68
+ },
+ "currency THB": {
+  "products": 32,
+  "usable": 19
+ },
+ "country TH": {
+  "products": 32,
+  "usable": 19
+ },
+ "currency BAM": {
+  "products": 415,
+  "usable": 238
+ },
+ "country BA": {
+  "products": 415,
+  "usable": 238
+ },
+ "currency PAB": {
+  "products": 56,
+  "usable": 25
+ },
+ "country PA": {
+  "products": 57,
+  "usable": 26
+ },
+ "country LI": {
+  "products": 93,
+  "usable": 73
+ }
+}
